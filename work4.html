@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026 台灣設計展《桃園流》觀展紀錄與設計分析</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#ai-learning" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 04 · 作業四</span></nav><article id="3ffc180d-3821-804f-8da4-d11b6b8036bf" class="page sans"><header><h1 class="page-title" dir="auto">2026 台灣設計展《桃園流》觀展紀錄與設計分析</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="3ffc180d-3821-8080-830d-f53d2397cafc" class="" dir="auto"><a href="https://chatgpt.com/share/6ad6e4f5-0fb4-83ec-b505-0e5d00f5b7e9">https://chatgpt.com/share/6ad6e4f5-0fb4-83ec-b505-0e5d00f5b7e9</a></p><figure id="3ffc180d-3821-8075-906a-c19ab3955630" class="image" data-notion-image="%E6%A1%83%E5%9C%92%E6%B5%81%EF%BC%9A%E8%A8%AD%E8%A8%88%E5%B1%95%E5%9F%8E%E5%B8%82%E8%A7%80%E5%AF%9F%E5%9C%96%E8%AD%9C.png" dir="ltr"><a href="assets/work4/image-01.png"><img style="width:704px" src="assets/work4/image-01.png"/></a></figure><hr id="3ffc180d-3821-804e-98f4-e682f9426529" dir="auto"/><h2 id="3ffc180d-3821-807a-a571-e6db171461da" class="" dir="auto">一、展覽基本介紹</h2><h3 id="3ffc180d-3821-803d-845c-c1c3ca10fd55" class="" dir="auto">1. 展覽資訊</h3><ul id="3ffc180d-3821-8076-933c-c3924ec8e399" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽名稱：</strong> 2026 台灣設計展《桃園流》（TAOYUAN in FLOW）</li></ul><ul id="3ffc180d-3821-80db-8b52-ecd24183731b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽日期：</strong> 2026 年 9 月 24 日至 10 月 11 日</li></ul><ul id="3ffc180d-3821-80ee-941f-ec45d56434e5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽地區：</strong> 桃園青埔、中壢及其他衛星展區</li></ul><ul id="3ffc180d-3821-80c7-999e-c4d264c7f92a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>展覽規劃：</strong> 16 個主題展、5 個衛星展區及 22 項響應活動</li></ul><h3 id="3ffc180d-3821-8010-910e-c39f0a4c4cad" class="" dir="auto">2. 展覽核心概念</h3><figure id="3ffc180d-3821-80cc-a22b-cab058eba1a7" class="image" style="text-align:left" data-notion-image="S__104742923_0.jpg" dir="ltr"><a href="assets/work4/image-02.jpg"><img style="width:432px" src="assets/work4/image-02.jpg"/></a></figure><p id="3ffc180d-3821-8019-8350-dea38b685f03" class="" dir="auto">《桃園流》以「流」作為核心概念，從桃園的地理環境、交通運輸、產業發展、地方文化與人口移動等面向出發，呈現城市如何在不同人、事、物的流動之中持續發展。</p><p id="3ffc180d-3821-80ee-a826-d946b0f93bd7" class="" dir="auto">桃園具有國際機場、交通樞紐、產業聚落及多元族群等特色，因此展覽並不只聚焦於城市的外觀或視覺形象，而是進一步探討城市如何運作，以及人們如何在這座城市中生活、工作、移動與交流。</p><p id="3ffc180d-3821-8068-af80-cf0787a4d665" class="" dir="auto">「流」可以延伸出幾種不同的意義：</p><ul id="3ffc180d-3821-80bf-9575-eb7ffe2b0d0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>地理與水文的流動：</strong> 桃園的地形、埤塘與水資源環境。</li></ul><ul id="3ffc180d-3821-808f-a14e-cad321df4bdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>人流與物流：</strong> 機場、交通運輸、人口移動及跨城市連結。</li></ul><ul id="3ffc180d-3821-80b0-8b53-df5d36f3442c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化的流動：</strong> 不同族群、地方文化與生活經驗之間的交流。</li></ul><ul id="3ffc180d-3821-80a3-b84e-d61516a49da7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>產業與科技的流動：</strong> 桃園的產業發展、科技創新與城市轉型。</li></ul><ul id="3ffc180d-3821-8055-ac6e-e7504ea1a50f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>資源的循環：</strong> 環保、回收再利用及永續發展。</li></ul><p id="3ffc180d-3821-804f-bf56-fbb0f34a8ccf" class="" dir="auto">透過這些面向，展覽將設計與城市發展、社會議題及日常生活連結起來，讓觀眾從不同角度重新認識桃園。</p><h2 id="3ffc180d-3821-8056-8069-d634a8fda921" class="" dir="auto">二、展覽的特色與規劃</h2><h3 id="3ffc180d-3821-80f1-bd1a-f4600e475ba1" class="" dir="auto">1. 從地方特色出發，呈現桃園的多元面貌</h3><p id="3ffc180d-3821-801f-aa41-c8488fc62357" class="" dir="auto">這次參觀讓我發現，展覽中有很多與桃園當地特色結合的內容，例如地理環境、地方文化、機場交通樞紐功能，以及人們在桃園與其他縣市之間的移動。</p><p id="3ffc180d-3821-8000-8807-cd9d05d660d9" class="" dir="auto">這些內容不只是介紹桃園有哪些特色，也透過設計重新組織地方素材，呈現城市與人們生活之間的關係。</p><p id="3ffc180d-3821-80d8-9b1f-ee6aaec896e6" class="" dir="auto">例如：</p><ul id="3ffc180d-3821-80eb-a9a8-feebf8c4b719" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以桃園的地理環境及埤塘等特色呈現地方意象。</li></ul><ul id="3ffc180d-3821-802b-8da3-e099db5abd15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過機場、飛機及交通網絡表現桃園的國際連結。</li></ul><ul id="3ffc180d-3821-804f-bf74-fe998049a667" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將當地文化重新轉化，發展新的視覺形式或設計應用。</li></ul><ul id="3ffc180d-3821-80d7-8d33-f76473b7df4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">從人口移動與跨縣市生活經驗，思考城市之間的關係。</li></ul><p id="3ffc180d-3821-806a-a069-c955f014a752" class="" dir="auto">我認為這讓展覽不只是介紹一個地方，而是透過不同議題，讓觀眾理解一座城市如何形成自己的特色。</p><h3 id="3ffc180d-3821-8005-b660-d79416cdaaf5" class="" dir="auto">2. 結合人文關懷與社會觀察</h3><p id="3ffc180d-3821-808a-a899-c0cfd2021b7f" class="" dir="auto">除了地方文化與城市意象，展覽也包含台灣整體城市發展、環保回收再利用及科技發展等議題。</p><p id="3ffc180d-3821-8023-9831-de26c6d438ad" class="" dir="auto">這與我原本對設計展的想像不太一樣。我原本可能比較容易把設計展與平面設計、視覺作品或產品設計連結在一起，但實際參觀後，發現設計也可以用來討論城市發展、資源使用、人們的生活方式及社會變遷。</p><p id="3ffc180d-3821-80a9-aa79-fba965f8cc6d" class="" dir="auto">這讓我感受到，設計不只是創造美觀的作品，也可以是一種觀察社會、發現問題與重新思考生活的方式。</p><h3 id="3ffc180d-3821-801b-a9ad-c98f60410ad7" class="" dir="auto">3. 透過互動與生活化的呈現降低理解門檻</h3><p id="3ffc180d-3821-8086-badf-cb9802c53c4d" class="" dir="auto">我覺得這次展覽的一個特色，是許多內容雖然涉及城市發展、科技、環境及社會議題，但整體呈現不會讓人覺得難懂，反而很貼近生活。</p><p id="3ffc180d-3821-80ee-b364-ea436cb83faf" class="" dir="auto">展覽透過視覺設計、空間安排、互動體驗及生活中熟悉的素材，讓觀眾能從自己的經驗出發理解內容。</p><p id="3ffc180d-3821-802e-9d38-db98a277d5cc" class="" dir="auto">這也讓我發現，設計除了傳達資訊之外，也能影響觀眾接收資訊的方式。當較複雜的議題被轉化成容易理解的視覺內容或體驗時，觀眾就更容易產生共鳴，進一步思考議題背後的意義。</p><h3 id="3ffc180d-3821-80fc-a94d-db2a9d027110" class="" dir="auto">4. 以城市為主題，串聯不同領域</h3><p id="3ffc180d-3821-80d4-a05e-e4e25a145ac2" class="" dir="auto">整體而言，《桃園流》並不侷限於單一設計領域，而是把地方文化、視覺傳達、城市規劃、科技、環保與社會觀察等內容放在一起。</p><p id="3ffc180d-3821-8064-890c-e581fbafcca2" class="" dir="auto">這讓我看見設計與其他領域之間的連結，也讓我重新思考設計的應用範圍。</p><p id="3ffc180d-3821-8092-8235-c843a650b9d0" class="" dir="auto">對我而言，這次展覽最大的收穫之一，是發現設計不一定要以單一作品或商品為核心，也可以透過策展與視覺溝通，讓觀眾重新認識一個地方及其背後的議題。</p><hr id="3ffc180d-3821-800f-a81c-ea598674296f" dir="auto"/><h2 id="3ffc180d-3821-8063-820b-ea728e4b6fd3" class="" dir="auto">三、桃園 POV 展區分析</h2><figure id="3ffc180d-3821-80ae-bfad-ef52f7e60968" class="image" style="text-align:left" data-notion-image="S__104742920_0.jpg" dir="ltr"><a href="assets/work4/image-03.jpg"><img style="width:480px" src="assets/work4/image-03.jpg"/></a></figure><h3 id="3ffc180d-3821-80a9-9427-f2b93227b43c" class="" dir="auto">1. 展區特色</h3><p id="3ffc180d-3821-8037-b2a2-f6fc866c54e3" class="" dir="auto">「桃園 POV」是我在這次展覽中印象最深刻、也最喜歡的展區。</p><p id="3ffc180d-3821-80b0-b920-cc9115078e88" class="" dir="auto">展區邀請不同國家的設計師描繪桃園的城市意象，另外也有集結台灣設計師作品的展示。</p><p id="3ffc180d-3821-803b-860b-e17fdb10844a" class="" dir="auto">我覺得這樣的規劃很有趣，因為每位創作者面對的都是同一座城市，最後呈現的作品卻有各自不同的風格與觀點。</p><p id="3ffc180d-3821-8057-b6d2-c274ef64c4c6" class="" dir="auto">從作品中可以觀察到不同設計師如何運用媒材、視覺元素、色彩、構圖及文字，將自己對桃園的理解轉化成視覺作品。</p><p id="3ffc180d-3821-803b-9149-ead70a773421" class="" dir="auto">因此，這個展區不只是展示不同風格的設計，也讓觀眾看見城市意象可以有很多種詮釋方式。</p><h3 id="3ffc180d-3821-80e7-ac35-d8b9c39877d5" class="" dir="auto">2. 作品中反覆出現的桃園元素</h3><p id="3ffc180d-3821-80fe-92ab-ce0fe9957312" class="" dir="auto">參觀時，我發現不少作品都使用了相似的地方元素，但設計師會以不同的方式重新組合，形成各自獨特的風格。</p><h4 id="3ffc180d-3821-80cf-b644-d86765faafd3" class="" dir="auto">（1）機場與飛機</h4><p id="3ffc180d-3821-80fb-9643-de48c2adef28" class="" dir="auto">機場和飛機是許多作品中反覆出現的元素。</p><p id="3ffc180d-3821-8066-aee5-f136a56da411" class="" dir="auto">這與桃園國際機場的城市定位有關。飛機除了是具體的交通工具，也可以象徵旅行、移動、跨國交流，以及人們在不同城市之間的連結。</p><p id="3ffc180d-3821-804f-a946-f22e6bcef35c" class="" dir="auto">這些元素讓桃園作為國際交通樞紐的特色，能夠透過視覺形式被辨識出來。</p><h4 id="3ffc180d-3821-8059-8eeb-f5b7924380ba" class="" dir="auto">（2）桃子、粉色與桃紅色</h4><p id="3ffc180d-3821-80a5-9ace-ef93325f15d0" class="" dir="auto">桃子是與「桃園」名稱直接相關的視覺聯想，因此許多設計師會使用桃子圖像或粉色、桃紅色系作為創作素材。</p><p id="3ffc180d-3821-80bb-bb39-c152cac77260" class="" dir="auto">桃子的形狀、表面質感與色彩，也能帶來親切、活潑或可愛的感受。</p><p id="3ffc180d-3821-809d-bb96-f7e73c377f43" class="" dir="auto">即使使用相似的素材，設計師仍可以透過攝影、插畫、文字設計或抽象構圖，創造出不同的視覺表現。</p><h4 id="3ffc180d-3821-8043-b4b2-e109ccbe4ce0" class="" dir="auto">（3）桃園的城市輪廓與埤塘</h4><p id="3ffc180d-3821-80bd-b1e5-c385b21fa916" class="" dir="auto">部分作品則使用桃園的形狀、地理輪廓或埤塘等地方特色。</p><p id="3ffc180d-3821-80ef-96f7-c53c1b472f51" class="" dir="auto">相較於桃子與飛機等較容易辨識的符號，地理元素更直接地連結桃園的實際環境。</p><p id="3ffc180d-3821-8085-859f-c093a1d24063" class="" dir="auto">設計師可以將城市輪廓簡化為圖形，也可以將埤塘的形狀、排列或水域意象轉化為構圖素材，讓作品呈現更具地域性的特色。</p><h3 id="3ffc180d-3821-80f8-ae8e-cd32ae37306f" class="" dir="auto">3. 印度設計師的作品：跨文化的視覺轉譯</h3><p id="3ffc180d-3821-804c-ad52-c9ee893ab2ce" class="" dir="auto">我印象深刻的另一件作品，是一位印度設計師的創作。</p><p id="3ffc180d-3821-8043-8d23-f81107b70bdb" class="" dir="auto">依照我在展場中的觀察，設計師將桃園與台灣日常生活中的元素，轉化成類似印度傳統宗教圖像的視覺形式，讓我覺得非常特別。</p><p id="3ffc180d-3821-8057-b942-f33980772ce9" class="" dir="auto">這件作品讓我注意到，設計師不一定要直接呈現地方元素原本的樣貌，也可以透過自身熟悉的文化形式重新組織素材。</p><p id="3ffc180d-3821-80f5-a2df-e8d682ff03d5" class="" dir="auto">可以從以下幾個面向理解：</p><ul id="3ffc180d-3821-801f-bb37-f41d0f564c0f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>地方素材：</strong> 創作內容來自桃園或台灣的生活與地方特色。</li></ul><ul id="3ffc180d-3821-80ef-bb1a-d85eaef597fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>文化形式：</strong> 設計師運用自己熟悉的圖像風格與視覺表現方式。</li></ul><ul id="3ffc180d-3821-807a-9b1e-f572760c3a5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>重新詮釋：</strong> 原本熟悉的地方元素，經過不同文化視角的轉化後，形成新的視覺意義。</li></ul><p id="3ffc180d-3821-8030-bb1e-c2e7732f46a0" class="" dir="auto">這讓我發現，文化背景可能影響設計師選擇什麼素材、如何組織圖像，以及最後呈現什麼樣的視覺風格。</p><p id="3ffc180d-3821-8070-bb87-f7098af57b6d" class="" dir="auto">不過，這裡的「印度傳統宗教圖像」是我對作品形式的觀察，並不代表已確認其直接取材自某一種特定宗教圖像。</p><h3 id="3ffc180d-3821-80df-b721-e8300d93f3ba" class="" dir="auto">4. 台灣設計師的作品：多元的個人風格</h3><p id="3ffc180d-3821-804d-afd4-f8ff20c703ef" class="" dir="auto">展區中也有集結台灣設計師作品的部分。我覺得這些作品同樣各有特色，呈現出不同的美學與創作方式。</p><p id="3ffc180d-3821-8066-8d54-c8dc5f86d7d8" class="" dir="auto">這讓我進一步思考，作品的差異不一定只來自國家或文化背景，也可能來自設計師個人的創作習慣、媒材選擇、視覺偏好及觀察角度。</p><p id="3ffc180d-3821-8082-abc8-c4c0812970d3" class="" dir="auto">以下是我拍攝並觀察的兩件作品。</p><figure id="3ffc180d-3821-8086-bc84-cb5fca51e4fd" class="image" style="text-align:left" data-notion-image="S__104742917_0.jpg" dir="ltr"><a href="assets/work4/image-04.jpg"><img style="width:336px" src="assets/work4/image-04.jpg"/></a></figure><h4 id="3ffc180d-3821-8075-9452-d30852a6196a" class="" dir="auto">（1）《桃園印象》（Taoyuan Image）</h4><ul id="3ffc180d-3821-80b0-829e-df9c516381d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計師：</strong> 謝玲慧（Sophia Shih, Ling-Hung）</li></ul><ul id="3ffc180d-3821-8085-a0c5-eba3c5073ab1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要視覺元素：</strong> 水域、飛機與鳥的形象。</li></ul><ul id="3ffc180d-3821-801a-9822-efdf10a549d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>我的觀察：</strong> 作品以流動的水域形狀構成畫面，搭配飛機及鳥的圖像，讓自然環境與航空交通出現在同一個視覺空間中。</li></ul><p id="3ffc180d-3821-8010-b0d9-f0c22c1f7888" class="" dir="auto">我覺得這種組合很有意思，因為它不只是呈現桃園的地理特色，也讓埤塘與航空交通之間產生視覺上的連結，表現桃園同時具有自然環境與國際交通功能的多元面貌。</p><p id="3ffc180d-3821-802f-870a-e3879c351863" class="" dir="auto">
+</p><figure id="3ffc180d-3821-80d8-97de-e645099bde01" class="image" style="text-align:left" data-notion-image="S__104742918_0.jpg" dir="ltr"><a href="assets/work4/image-05.jpg"><img style="width:336px" src="assets/work4/image-05.jpg"/></a></figure><h4 id="3ffc180d-3821-80af-8a15-fbfd85948392" class="" dir="auto">（2）《世界的介面》（The Interface of the World）</h4><ul id="3ffc180d-3821-8012-a911-c3df0def6b8a" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計師：</strong> 何庭安（Ting-An Ho）</li></ul><ul id="3ffc180d-3821-8048-b553-dd712cb6e889" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要視覺元素：</strong> 機場指標、箭頭、文字、交通符號與資訊系統。</li></ul><ul id="3ffc180d-3821-805f-9775-f5c023e1bb97" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>我的觀察：</strong> 作品運用大量機場中常見的指標符號與文字，將原本用來傳達方向、位置及交通資訊的元素重新排列，組成具有圖像性的視覺作品。</li></ul><p id="3ffc180d-3821-8022-b03b-e75a322d36c9" class="" dir="auto">我認為這件作品的切入點很特別，因為它不是直接描繪機場的外觀，而是從人們在機場中尋找方向、辨識資訊的經驗出發。</p><p id="3ffc180d-3821-809c-9882-ca9e0f0e5ae2" class="" dir="auto">這些原本具有實用功能的符號，在作品中也成為視覺素材，讓我看見資訊設計如何轉化成具有美學與城市意義的創作。</p><h3 id="3ffc180d-3821-8003-a377-cac5f72fa0f7" class="" dir="auto">5. 不同作品的比較</h3><figure id="3ffc180d-3821-80e6-b154-e20cf61394b3" class="image" style="text-align:left" data-notion-image="S__104742919_0.jpg" dir="ltr"><a href="assets/work4/image-06.jpg"><img style="width:480px" src="assets/work4/image-06.jpg"/></a></figure><p id="3ffc180d-3821-80dd-8a4f-cd3c5068181f" class="" dir="auto">從這些作品可以看出，同樣是描繪桃園，設計師可以選擇完全不同的切入點。</p><table id="3ffc180d-3821-8056-890e-dd8f21f0fc64" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3ffc180d-3821-8059-998d-e2e5737ac0d4" dir="ltr"><th id="e@SE" class="simple-table-header-color simple-table-header">觀察面向</th><th id="gLYT" class="simple-table-header-color simple-table-header">可能的表現方式</th></tr></thead><tbody><tr id="3ffc180d-3821-80f5-9515-fbfece978f67" dir="ltr"><td id="e@SE" class="">地方特色</td><td id="gLYT" class="">桃子、埤塘、城市輪廓、機場</td></tr><tr id="3ffc180d-3821-803f-b0c5-eff9954192ae" dir="ltr"><td id="e@SE" class="">創作素材</td><td id="gLYT" class="">攝影、插畫、文字、資訊符號</td></tr><tr id="3ffc180d-3821-80c8-ac54-fdaa34c01078" dir="ltr"><td id="e@SE" class="">視覺形式</td><td id="gLYT" class="">寫實、幾何、抽象、裝飾性構圖</td></tr><tr id="3ffc180d-3821-80da-874a-c7157f68f044" dir="ltr"><td id="e@SE" class="">文化觀點</td><td id="gLYT" class="">地方生活經驗、個人美學、不同文化的視覺語言</td></tr><tr id="3ffc180d-3821-8091-9150-e0047cf33414" dir="ltr"><td id="e@SE" class="">觀眾感受</td><td id="gLYT" class="">可愛、活潑、理性、陌生感或趣味性</td></tr></tbody></table><p id="3ffc180d-3821-80d3-8472-d3dff717bf05" class="" dir="auto">我認為「桃園 POV」最有價值的地方，是它讓觀眾看見城市意象並沒有單一的標準答案。</p><p id="3ffc180d-3821-80c2-ba41-f9ba8cff88dd" class="" dir="auto">設計師可以從同一座城市中選擇不同素材，再透過不同的視覺語言重新組織，創造出截然不同的作品。</p><hr id="3ffc180d-3821-8071-8170-e80c510ea96e" dir="auto"/><h2 id="3ffc180d-3821-8036-85aa-f71b815b8ec9" class="" dir="auto">四、展區空間與策展方式分析</h2><h3 id="3ffc180d-3821-8056-8d28-d53c4d2eb87a" class="" dir="auto">1. 飛機窗戶造型的展示框</h3><p id="3ffc180d-3821-8032-906c-f4d6a0c65b7c" class="" dir="auto">我很喜歡「桃園 POV」的展示方式。展區中的作品並不是直接放在一般的方形畫框中，而是使用上方帶有圓弧造型、類似飛機窗戶的展示框。</p><p id="3ffc180d-3821-80bf-8ea1-f83908d3eeab" class="" dir="auto">我覺得這個設計非常有趣，因為它讓我聯想到在飛機裡透過窗戶往外看桃園的樣子。</p><p id="3ffc180d-3821-80ac-81ba-fd4731fc03cb" class="" dir="auto">這種設計可以從三個面向理解：</p><ul id="3ffc180d-3821-80c4-b4ba-c6e81212b8ca" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>呼應城市特色：</strong> 飛機窗戶讓人聯想到桃園國際機場與航空交通。</li></ul><ul id="3ffc180d-3821-804d-9f2a-c393ab139831" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>建立觀看的隱喻：</strong> 每件作品就像一扇不同的窗戶，讓觀眾透過不同的角度觀看桃園。</li></ul><ul id="3ffc180d-3821-8049-b754-da047cffbf9f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>維持整體視覺一致性：</strong> 即使每件作品的風格與色彩都不同，統一的展示框仍讓整個展區具有一致的視覺識別。</li></ul><p id="3ffc180d-3821-8096-a6ad-fffcfa2538e5" class="" dir="auto">我認為這是很好的策展設計，因為展示框不只是裝飾，也與展區的主題產生連結。</p><p id="3ffc180d-3821-80b3-ba3d-ee9f7bc10140" class="" dir="auto">作品呈現的是設計師眼中的桃園，而飛機窗戶的造型則讓觀眾進入一種觀看城市的情境。</p><h3 id="3ffc180d-3821-8000-812d-c4cf47d7c533" class="" dir="auto">2. 展區位於青埔展區的最後</h3><p id="3ffc180d-3821-8069-9df5-dd3ad4b02eb8" class="" dir="auto">「桃園 POV」是我在青埔展區參觀的最後一個展場，離開後就是周邊區與出口。</p><p id="3ffc180d-3821-80dd-b6d8-ef52eccd1ec2" class="" dir="auto">我個人覺得，這樣的參觀順序讓它有點像整個展覽的總結。</p><p id="3ffc180d-3821-80cb-9791-cd5e1842f67c" class="" dir="auto">前面的展區讓我認識桃園的地理環境、地方文化、交通、城市發展、環保與科技等不同面向；到了「桃園 POV」，我則透過不同設計師的作品，看見這些城市特色如何被重新詮釋。</p><p id="3ffc180d-3821-8031-80d8-d6be6a7f6b41" class="" dir="auto">因此，這個展區帶給我的感受，不只是欣賞不同風格的作品，也像是透過不同的觀看角度，重新回顧一座城市可以具有的多種面貌。</p><p id="3ffc180d-3821-8071-8901-f491b55a7892" class="" dir="auto">這是我根據實際參觀動線形成的個人解讀，並不代表已確認這就是策展團隊安排展區位置的原始意圖。</p><h3 id="3ffc180d-3821-8054-8e8a-db4322b00351" class="" dir="auto">3. 沒有太多操作型互動，仍然具有趣味性</h3><p id="3ffc180d-3821-809d-9995-e6dc3b1ef585" class="" dir="auto">相較於有觸控螢幕、遊戲或實體操作的展區，「桃園 POV」主要是透過觀看作品來參與展覽。</p><p id="3ffc180d-3821-80df-b0e2-efbf0648203a" class="" dir="auto">但我並不覺得這樣就缺乏趣味性。</p><p id="3ffc180d-3821-80b9-b7d9-ee8b71b4188a" class="" dir="auto">在欣賞作品時，我會觀察設計師用了什麼元素、為什麼選擇這些色彩，以及不同媒材如何影響作品的感受。當不同作品並列展示時，也能直接比較它們的差異。</p><p id="3ffc180d-3821-8013-bdac-f259fa299e09" class="" dir="auto">因此，我認為互動不一定要透過操作裝置才會發生。觀眾也可以透過觀看、比較、辨認與思考，主動參與作品意義的建構。</p><hr id="3ffc180d-3821-80ce-9c14-ed576272e45d" dir="auto"/><h2 id="3ffc180d-3821-8071-92e2-d79e4789cc11" class="" dir="auto">五、最喜歡的作品：《Big Peach》</h2><div id="3ffc180d-3821-80c1-98f7-ed6bf38c63ce" class="column-list" data-notion-column-list="" dir="auto"><div id="3ffc180d-3821-808f-afda-f64c008aa91f" style="width:50.000000000000014%" class="column" data-notion-column-ratio="0.5000000000000001" dir="auto"><figure id="3ffc180d-3821-8021-b341-f5ec41ce723b" class="image" style="text-align:center" data-notion-image="S__104742915_0.jpg" dir="ltr"><a href="assets/work4/image-07.jpg"><img style="width:288px" src="assets/work4/image-07.jpg"/></a></figure></div><div id="3ffc180d-3821-80ab-8e32-ca16854fbca5" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3ffc180d-3821-806e-9b49-e6780de65880" class="image" style="text-align:left" data-notion-image="S__104742916_0.jpg" dir="ltr"><a href="assets/work4/image-08.jpg"><img style="width:288px" src="assets/work4/image-08.jpg"/></a></figure></div></div><h3 id="3ffc180d-3821-803b-af57-da9444c95cd7" class="" dir="auto">1. 作品基本資訊</h3><ul id="3ffc180d-3821-80d5-8802-dccb8fe427bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> Big Peach</li></ul><ul id="3ffc180d-3821-8087-b963-cfb37dac995c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計師：</strong> 小川明生（Akio Ogawa）</li></ul><ul id="3ffc180d-3821-80cf-8ea1-fb4507d1007c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>國家：</strong> 日本</li></ul><ul id="3ffc180d-3821-80b1-91b2-ec89a063ecae" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>主要元素：</strong> 桃子攝影、TPE 字樣、taoyuan 字體造形、藍色背景及粉紅色點狀元素。</li></ul><p id="3ffc180d-3821-80c8-acd8-d6c5118e4a92" class="" dir="auto">這是我在「桃園 POV」中最喜歡的作品。</p><p id="3ffc180d-3821-807b-bdd4-d268d9fae6b5" class="" dir="auto">我特別喜歡它可愛又有巧思的表現方式。作品沒有堆疊太多複雜的元素，而是透過真實的桃子影像、字體設計及圖像轉化，讓桃園的名稱與城市意象產生連結。</p><h3 id="3ffc180d-3821-80ca-9d2c-ef31a2a504db" class="" dir="auto">2. 視覺構成分析</h3><h4 id="3ffc180d-3821-80ca-b536-deed46898520" class="" dir="auto">（1）真實桃子攝影：建立親切、具體的視覺主體</h4><p id="3ffc180d-3821-801d-ad30-fda86d8b5b88" class="" dir="auto">作品以一顆實際拍攝的桃子作為主要影像，桃子被大幅放大，幾乎占據海報中央。</p><p id="3ffc180d-3821-801f-8e58-ed6287649f5c" class="" dir="auto">果皮的紋理、紅橘色漸層與自然輪廓，讓畫面具有真實的質感，也帶來親切、可愛的感受。</p><p id="3ffc180d-3821-802a-b5a2-f3b3c398e3a5" class="" dir="auto">我覺得使用攝影而不是單純繪製桃子很有意思，因為真實影像本身就具有豐富的色彩與細節，能夠與後續較幾何化的文字設計形成對比。</p><h4 id="3ffc180d-3821-80f8-82f4-f3070f888ca1" class="" dir="auto">（2）TPE 字樣遮罩：結合攝影與字體設計</h4><p id="3ffc180d-3821-80f4-ace1-fe3a11d7652c" class="" dir="auto">作品將大型 TPE 字樣與桃子影像重疊，讓部分影像透過字母形狀呈現，其他部分則保留藍色背景。</p><p id="3ffc180d-3821-80e1-88c6-c9fe0c750f85" class="" dir="auto">TPE 是桃園國際機場使用的機場代碼之一，因此也能與桃園的航空交通特色產生連結。</p><p id="3ffc180d-3821-806e-b9e5-d20d9f28a64e" class="" dir="auto">在這件作品中，文字不只是用來閱讀的資訊，而是成為控制影像呈現方式的視覺框架。</p><p id="3ffc180d-3821-8012-982f-f0ee3b7e6a7e" class="" dir="auto">這種做法讓作品同時具有攝影的自然質感與字體設計的幾何秩序，也增加了畫面的層次。</p><h4 id="3ffc180d-3821-8047-9a62-d580bbd053b5" class="" dir="auto">（3）taoyuan 字樣轉化成桃子樹</h4><p id="3ffc180d-3821-8070-af2f-c8b37702344f" class="" dir="auto">海報下方的「taoyuan」是我特別喜歡的細節。</p><p id="3ffc180d-3821-8002-b52d-c72ff1a68d98" class="" dir="auto">字母以細黑線構成，搭配橫向線條與粉紅、珊瑚色的小圓點，形成像是樹冠、枝幹與果實的視覺聯想。</p><p id="3ffc180d-3821-8011-9358-c90ade2446e0" class="" dir="auto">文字因此不只是城市名稱，也成為圖像的一部分。觀眾既可以閱讀字母，也能從字形與圓點的排列中，看見類似桃子樹的造形。</p><p id="3ffc180d-3821-80b3-9a02-cdc899aef799" class="" dir="auto">這是一種結合文字設計與圖像隱喻的手法，讓原本單純的文字具有更多視覺意義。</p><h3 id="3ffc180d-3821-804e-9535-db9b746ee799" class="" dir="auto">3. 色彩分析：藍色與桃橘色的對比</h3><p id="3ffc180d-3821-805a-a302-dfb808df58d3" class="" dir="auto">作品使用大面積藍色作為背景，與桃子的紅橘色形成明顯的冷暖對比。</p><ul id="3ffc180d-3821-80fb-bd52-c00ae0b3e710" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>藍色：</strong> 提供穩定的背景與空間感，讓桃子成為視覺焦點。</li></ul><ul id="3ffc180d-3821-8094-bd7a-cf2cdae911e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>紅橘色與粉紅色：</strong> 強調桃子的形象，帶來活潑、親切的感受。</li></ul><ul id="3ffc180d-3821-80d7-9f37-e8947bd02019" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>白色文字：</strong> 提供清晰的資訊層次，與藍色背景形成對比。</li></ul><ul id="3ffc180d-3821-8044-982f-db5805d9d985" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>黑色線條及粉紅色圓點：</strong> 讓下方的文字圖像具有細節與趣味性。</li></ul><p id="3ffc180d-3821-80f3-9522-e2cff6110024" class="" dir="auto">藍色背景也容易讓人聯想到天空與航空，但這是從視覺效果延伸出的解讀，不能僅憑色彩就確定設計師的原始意圖。</p><p id="3ffc180d-3821-80a7-88b6-c4986982f023" class="" dir="auto">整體而言，藍色與桃子的暖色調形成鮮明對比，讓作品在具有可愛感的同時，也保有清楚的構圖與視覺秩序。</p><h3 id="3ffc180d-3821-8098-9778-cd9819e7f73c" class="" dir="auto">4. 為什麼我喜歡這件作品？</h3><p id="3ffc180d-3821-808b-973f-e17e1e18d64a" class="" dir="auto">我認為這件作品吸引我的地方有三個。</p><p id="3ffc180d-3821-8065-bb5d-deb517a3cb37" class="" dir="auto"><strong>第一，素材親切而容易理解。</strong></p><p id="3ffc180d-3821-80a2-b1a2-cef40a0a8a4e" class="" dir="auto">桃子是日常生活中熟悉的物件，也能直接連結「桃園」這個名稱。作品不需要大量文字解釋，就能讓觀眾理解它的創作切入點。</p><p id="3ffc180d-3821-807e-9fa6-f08025de35d4" class="" dir="auto"><strong>第二，文字與影像的組合很有巧思。</strong></p><p id="3ffc180d-3821-800e-be91-d1486d95fdc3" class="" dir="auto">TPE 字樣的遮罩讓照片與文字產生互動，而 taoyuan 字體又進一步轉化成桃子樹的意象。文字不只是傳遞資訊，也參與了整張作品的視覺造形。</p><p id="3ffc180d-3821-806a-bc43-d053f2dd84d4" class="" dir="auto"><strong>第三，整體可愛但不會過度複雜。</strong></p><p id="3ffc180d-3821-8092-8cf1-fff1e732dcb1" class="" dir="auto">作品的概念其實很直接，卻透過影像遮罩、字體設計與色彩搭配創造出層次。第一眼能感受到桃子的可愛，仔細看又能發現更多細節。</p><p id="3ffc180d-3821-801f-b30e-f4eb9205ac0b" class="" dir="auto">這讓我體會到，設計不一定需要堆疊很多元素才能展現創意。有時候，選擇適合的素材，再透過巧妙的組合與轉化，就能讓作品具有辨識度與記憶點。</p><h3 id="3ffc180d-3821-801e-b340-cbdb3a442c80" class="" dir="auto">5. 從《Big Peach》學到的設計方法</h3><p id="3ffc180d-3821-80df-9aa5-e838b53afe9a" class="" dir="auto">這件作品讓我注意到，地方特色可以透過不同層次的設計轉化呈現：</p><ol type="1" id="3ffc180d-3821-809d-b5a6-f3b8e35741ce" class="numbered-list" start="1" dir="auto"><li><strong>選擇具有代表性的素材：</strong> 以桃子連結桃園的名稱。</li></ol><ol type="1" id="3ffc180d-3821-806c-966f-e7bdf58077a9" class="numbered-list" start="2" dir="auto"><li><strong>結合城市識別：</strong> 使用 TPE 與 taoyuan 等文字。</li></ol><ol type="1" id="3ffc180d-3821-803d-82b7-f507721168a7" class="numbered-list" start="3" dir="auto"><li><strong>重新組織視覺形式：</strong> 透過遮罩、放大、文字圖像化與色彩對比建立構圖。</li></ol><ol type="1" id="3ffc180d-3821-8053-bba1-e09f847b6fa9" class="numbered-list" start="4" dir="auto"><li><strong>創造情感與記憶點：</strong> 以親切的素材與細緻的視覺巧思，讓作品更容易被理解與記住。</li></ol><p id="3ffc180d-3821-80b2-874f-ed0e765cfd83" class="" dir="auto">這讓我發現，視覺傳達不只是把資訊放進畫面，而是思考如何透過素材、形式與組合方式，讓觀眾自然地理解並感受設計概念。</p><hr id="3ffc180d-3821-8086-a3c6-ecda21569a8b" dir="auto"/><h2 id="3ffc180d-3821-800c-9f6e-ec73dc137591" class="" dir="auto">六、整體觀展心得</h2><div id="3ffc180d-3821-8076-8a90-fbdd67eeb58c" class="column-list" data-notion-column-list="" dir="auto"><div id="3ffc180d-3821-8019-be2b-d5dea16f04d7" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3ffc180d-3821-8099-b7a4-f6d7547d010e" class="image" style="text-align:left" data-notion-image="S__104742925_0.jpg" dir="ltr"><a href="assets/work4/image-09.jpg"><img style="width:384px" src="assets/work4/image-09.jpg"/></a></figure></div><div id="3ffc180d-3821-80f3-b7ef-f4ca1ac7ccb6" style="width:50%" class="column" data-notion-column-ratio="0.5" dir="auto"><figure id="3ffc180d-3821-80e3-b5a1-eab031b42814" class="image" style="text-align:left" data-notion-image="S__104742926_0.jpg" dir="ltr"><a href="assets/work4/image-10.jpg"><img style="width:432px" src="assets/work4/image-10.jpg"/></a></figure></div></div><h3 id="3ffc180d-3821-80a7-8254-d2597901fd8c" class="" dir="auto">1. 設計展與我原本想像的不同</h3><p id="3ffc180d-3821-8086-a343-fd550e00701c" class="" dir="auto">實際參觀《桃園流》之前，我對設計展的想像可能比較偏向視覺作品、平面設計或產品展示。</p><p id="3ffc180d-3821-8046-9038-c13942154044" class="" dir="auto">但這次參觀後，我發現展覽涵蓋的內容比我原本想像的更廣，包含桃園的地理特色、地方文化、交通樞紐功能、人口移動、城市發展、環保回收再利用，以及科技發展等議題。</p><p id="3ffc180d-3821-809b-ab77-e3a78df910e8" class="" dir="auto">這讓我感受到，設計不只是美學或形式，也與人們如何生活、城市如何運作，以及社會如何發展有關。</p><h3 id="3ffc180d-3821-80aa-8bbd-f3ff445b3b3a" class="" dir="auto">2. 設計如何結合人文關懷與社會觀察</h3><p id="3ffc180d-3821-809e-882b-e14e4bfa977a" class="" dir="auto">我覺得這次展覽最特別的地方之一，是它沒有只停留在呈現漂亮的作品，而是透過設計讓觀眾思考地方與生活之間的關係。</p><p id="3ffc180d-3821-8093-9741-d4bf899f95d6" class="" dir="auto">例如，桃園的機場不只是交通設施，也代表人們在不同城市與國家之間的移動；埤塘不只是地理景觀，也與地方環境及生活有關；回收再利用則讓人思考資源如何被使用，以及設計能如何回應永續議題。</p><p id="3ffc180d-3821-8006-ab08-e0421d15269a" class="" dir="auto">這些內容讓我重新認識設計的應用範圍，也讓我覺得設計可以是一種觀察與理解社會的方式。</p><h3 id="3ffc180d-3821-80be-b40d-c6f3751a3bdf" class="" dir="auto">3. 設計不只是呈現，也是一種重新詮釋</h3><p id="3ffc180d-3821-8085-8a08-db6f5a363ae3" class="" dir="auto">「桃園 POV」是我對這個觀點最直接的體會。</p><p id="3ffc180d-3821-8015-bd36-c3ca76a24c2a" class="" dir="auto">不同設計師使用相似的城市素材，卻透過不同的媒材、色彩、構圖與文化視角，創造出各自的作品。</p><p id="3ffc180d-3821-8084-b1c2-ceb1022e912b" class="" dir="auto">這讓我發現，設計並不是把既有的事物原封不動地呈現出來，而是需要經過選擇、取捨、轉化與重新組織。</p><p id="3ffc180d-3821-8062-b71d-e45552b269f8" class="" dir="auto">設計師如何看待一個地方，會影響他選擇哪些元素，以及最後呈現什麼樣的視覺形式與情感。</p><h3 id="3ffc180d-3821-8079-be49-cc2074b6a9f1" class="" dir="auto">4. 展覽的趣味性來自觀眾的觀察與思考</h3><p id="3ffc180d-3821-8093-b9f7-dc1e2784a09e" class="" dir="auto">我覺得這次展覽的內容雖然涉及許多不同領域，但整體不會讓人覺得難懂，反而很貼近生活。</p><p id="3ffc180d-3821-8033-92b0-f73a9f80ce21" class="" dir="auto">尤其在「桃園 POV」中，即使沒有太多操作型互動裝置，我仍然能透過觀察、比較與解讀作品獲得樂趣。</p><p id="3ffc180d-3821-80ac-a3aa-ec76a086a2eb" class="" dir="auto">我會注意不同設計師使用的色彩、媒材與圖像，也會思考為什麼同樣是桃園，有些作品看起來可愛，有些偏向抽象，有些則以資訊符號或地理特色為主。</p><p id="3ffc180d-3821-80e9-a6d7-c01f5733c54b" class="" dir="auto">這讓我發現，觀眾不一定需要透過操作裝置才能參與展覽。視覺作品本身也能引發思考，讓觀眾主動建立自己的理解。</p><hr id="3ffc180d-3821-809d-a0fe-edb870f6c51e" dir="auto"/><h2 id="3ffc180d-3821-80fc-a6b3-c162ac6946c0" class="" dir="auto">七、總結：從認識一座城市，到學會用不同角度觀看它</h2><p id="3ffc180d-3821-804b-a961-dc3914d111b5" class="" dir="auto">這次參觀《桃園流》，讓我對設計展有了不同的理解。</p><p id="3ffc180d-3821-80ed-a7b1-e5a0e32d25f9" class="" dir="auto">展覽透過地方文化、地理環境、交通、產業、科技與環保等議題，呈現桃園作為一座城市的多元面貌。它讓我看見設計不只存在於視覺作品或商品之中，也能透過策展與視覺溝通，讓人們重新認識地方、理解社會，並思考城市與生活之間的關係。</p><p id="3ffc180d-3821-8039-99ef-ce4fd870369c" class="" dir="auto">而「桃園 POV」則是我這次參觀中最喜歡的展區。不同國家的設計師與台灣設計師，以各自的觀點詮釋桃園，讓我看見同一座城市可以具有多種不同的視覺形象。</p><p id="3ffc180d-3821-80d5-a55e-dafd401f4c8d" class="" dir="auto">我最喜歡的《Big Peach》則讓我體會到，設計不一定需要複雜的元素才能表現創意。透過桃子攝影、TPE 字樣遮罩、文字圖像化與色彩搭配，就能將城市名稱與地方意象轉化成具有辨識度、趣味性與親切感的作品。</p><p id="3ffc180d-3821-8000-87d6-e298213ab0c9" class="" dir="auto">此外，飛機窗戶造型的展示框也讓我印象深刻。它不只呼應桃園的航空特色，也讓每件作品像是一扇觀看城市的窗口。當展區位於參觀動線的最後時，我也自然地將它理解成整個展覽的總結：前面的展區讓我認識桃園，而這個展區則讓我看見人們如何用不同的視角重新詮釋桃園。</p><p id="3ffc180d-3821-8027-b4ac-d540fbad759f" class="" dir="auto"><strong>對我而言，這次觀展最大的收穫，是理解設計不只是創造美觀的形式，更是一種觀看、理解與重新詮釋世界的方式。</strong> 透過設計，我們可以從熟悉的地方發現新的觀點，也可以讓原本複雜的城市與社會議題，透過更貼近生活的方式被理解。</p><hr id="3ffc180d-3821-808f-9198-d3c8a8b8755f" dir="auto"/><h2 id="3ffc180d-3821-805b-969d-e4990d2c383d" class="" dir="auto">八、觀展重點整理</h2><table id="3ffc180d-3821-80c5-b4df-d1ebbea2c6c1" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3ffc180d-3821-80c8-a17a-c9cf41bde57f" dir="ltr"><th id="zbVh" class="simple-table-header-color simple-table-header">分析面向</th><th id="n|ti" class="simple-table-header-color simple-table-header">核心觀察</th></tr></thead><tbody><tr id="3ffc180d-3821-8021-a2c3-d9fcdeca631e" dir="ltr"><td id="zbVh" class="">展覽主題</td><td id="n|ti" class="">以「流」串聯桃園的地理、文化、交通、產業與城市發展</td></tr><tr id="3ffc180d-3821-8000-a098-fe1fd426667f" dir="ltr"><td id="zbVh" class="">展覽特色</td><td id="n|ti" class="">結合地方特色、人文關懷、社會觀察、科技與永續議題</td></tr><tr id="3ffc180d-3821-8065-bae0-c2860ebe23a5" dir="ltr"><td id="zbVh" class="">呈現方式</td><td id="n|ti" class="">透過視覺設計、空間規劃與互動體驗，降低理解門檻</td></tr><tr id="3ffc180d-3821-8033-ab0e-d55280d526ee" dir="ltr"><td id="zbVh" class="">桃園 POV</td><td id="n|ti" class="">由不同國家與台灣設計師描繪桃園的多元城市意象</td></tr><tr id="3ffc180d-3821-8069-8eee-e8f0bfd3e4c1" dir="ltr"><td id="zbVh" class="">常見視覺元素</td><td id="n|ti" class="">機場、飛機、桃子、粉紅色、城市輪廓、埤塘</td></tr><tr id="3ffc180d-3821-80ee-9aa3-c95fcfbd13c1" dir="ltr"><td id="zbVh" class="">跨文化觀察</td><td id="n|ti" class="">相似的地方素材，經過不同文化與個人視角轉化後，形成不同作品</td></tr><tr id="3ffc180d-3821-8082-96b8-ccbaddf427aa" dir="ltr"><td id="zbVh" class="">最喜歡的作品</td><td id="n|ti" class="">日本設計師小川明生的《Big Peach》</td></tr><tr id="3ffc180d-3821-8003-aac8-c60ccd76b788" dir="ltr"><td id="zbVh" class="">作品特色</td><td id="n|ti" class="">真實桃子攝影、TPE 字樣遮罩、taoyuan 桃子樹字體、藍色與桃橘色對比</td></tr><tr id="3ffc180d-3821-80de-8e35-d28f6a4f9d90" dir="ltr"><td id="zbVh" class="">策展觀察</td><td id="n|ti" class="">飛機窗戶造型的展示框呼應航空特色，也象徵不同的觀看角度</td></tr><tr id="3ffc180d-3821-802b-b28f-ef7eeb18e7b7" dir="ltr"><td id="zbVh" class="">動線觀察</td><td id="n|ti" class="">桃園 POV 位於青埔展區末端，個人感受上具有總結與回顧的作用</td></tr><tr id="3ffc180d-3821-8022-adb2-f69397d8cc5a" dir="ltr"><td id="zbVh" class="">個人收穫</td><td id="n|ti" class="">理解設計不只是美學表現，也能觀察社會、詮釋地方與傳達觀點</td></tr></tbody></table><p id="3ffc180d-3821-80aa-b9f7-c0f135809aca" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

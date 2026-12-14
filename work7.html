@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>CITY FREQUENCY｜2027 設計競賽與品牌設計企劃</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#ai-learning" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 07 · 作業七</span></nav><article id="41cc180d-3821-80c3-b1eb-e4bd0505be36" class="page sans"><header><h1 class="page-title" dir="auto">CITY FREQUENCY｜2027 設計競賽與品牌設計企劃</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="41cc180d-3821-80b9-ac37-d2a4a0bdefc0" class="" dir="auto">
+</p><p id="41cc180d-3821-807d-a3da-e7b57a3357db" class="" dir="auto"><a href="https://chatgpt.com/share/6afd44ca-c1f8-83e8-a83c-32cf5d840503">https://chatgpt.com/share/6afd44ca-c1f8-83e8-a83c-32cf5d840503</a></p><p id="41cc180d-3821-80c8-983c-fe511ce95a09" class="" dir="auto"><a href="https://chatgpt.com/share/6afd44fd-dca8-83ec-b557-a146abe389be">https://chatgpt.com/share/6afd44fd-dca8-83ec-b557-a146abe389be</a></p><h2 id="41cc180d-3821-8043-b073-d521fa99e22e" class="" dir="auto">一、設計競賽規劃</h2><h3 id="41cc180d-3821-80e9-8909-d6a0070fea2a" class="" dir="auto">1. 參賽目標</h3><p id="41cc180d-3821-80ba-8175-df35b9f5e018" class="" dir="auto">預計以 CITY FREQUENCY 作為 2027 年設計競賽的主要作品，透過完整的品牌識別設計，呈現自己的設計能力與創意概念。</p><p id="41cc180d-3821-8061-9e14-e3a5120a31b3" class="" dir="auto">希望作品不只是單張海報或視覺設計，而是能展現：</p><ul id="41cc180d-3821-80e2-97ff-faa543134a5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌概念發想與企劃能力</li></ul><ul id="41cc180d-3821-8003-9d09-eb752eb96506" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平面設計與視覺識別系統的建立</li></ul><ul id="41cc180d-3821-8011-9591-dab21b9cf849" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圖像創作與視覺風格掌握</li></ul><ul id="41cc180d-3821-80f1-b388-dbd25181dadf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同媒介的設計延伸與應用</li></ul><ul id="41cc180d-3821-80fd-99f4-c8db75a6049f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">完整且具有一致性的設計成果</li></ul><p id="41cc180d-3821-804b-bd75-f180578fcc61" class="" dir="auto">個人希望呈現的設計定位：<strong>以平面設計為核心，結合攝影與動態設計，具備品牌概念發展與完整視覺系統規劃能力的設計者。</strong></p><h3 id="41cc180d-3821-80cb-b6fc-ea7de165711b" class="" dir="auto">2. 適合參加的設計競賽</h3><h4 id="41cc180d-3821-8033-b5c5-d32166190211" class="" dir="auto">青春設計節（主要參賽目標）</h4><p id="41cc180d-3821-809b-85fe-d6d76d29ec94" class="" dir="auto">青春設計節是以青年設計創作為核心的設計活動，具有學生設計競賽與作品展演的性質，適合透過完整的設計專案呈現創意、設計能力與執行成果。</p><p id="41cc180d-3821-80f1-a44d-da89844e58fa" class="" dir="auto"><strong>適合參加的原因：</strong></p><ul id="41cc180d-3821-8095-9007-f93756a495c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以學生設計作品為主要參與對象，符合目前的學生身分。</li></ul><ul id="41cc180d-3821-80e1-979b-f79e3367a2e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CITY FREQUENCY 能以品牌識別、平面設計、視覺傳達等方向發展。</li></ul><ul id="41cc180d-3821-80b4-b324-f410d0b764ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要只侷限於單一平面作品，可以透過完整的視覺系統展現設計能力。</li></ul><ul id="41cc180d-3821-8005-9edc-c419ad573025" class="bulleted-list" dir="auto"><li style="list-style-type:disc">能夠結合個人對音樂、城市文化、活動企劃與平面設計的興趣。</li></ul><p id="41cc180d-3821-80f8-b1c2-d72452b0bba9" class="" dir="auto"><strong>預計參賽作品：</strong></p><p id="41cc180d-3821-80a7-ac9d-e815377c8e9f" class="" dir="auto">CITY FREQUENCY 品牌識別設計，包含品牌概念、Logo、圖像系統、色彩規劃、主視覺海報及實際應用。</p><p id="41cc180d-3821-8011-9d7a-f139b3882192" class="" dir="auto">參賽前仍需確認 2027 年度簡章、競賽組別、報名資格、作品形式與繳交規定。</p><h4 id="41cc180d-3821-8061-a3e3-fb980bdd7116" class="" dir="auto">金點設計獎</h4><p id="41cc180d-3821-80c7-9383-e6f81e9d30d7" class="" dir="auto">金點設計獎是台灣具有代表性的設計獎項之一，關注設計作品的創新性、功能性、品質與整體價值。</p><p id="41cc180d-3821-80a2-8cd7-fd0a49f2bfb9" class="" dir="auto">對 CITY FREQUENCY 而言，可以將它視為未來作品發展的參考指標，思考如何讓設計不只具有視覺美感，也具備完整的概念、實際應用與使用價值。</p><p id="41cc180d-3821-8024-a6a6-edf200a6f6df" class="" dir="auto">目前階段以青春設計節作為主要參賽目標，金點設計獎則先作為延伸了解的對象。</p><hr id="41cc180d-3821-809f-8af5-ff2701c2f57a" dir="auto"/><h2 id="41cc180d-3821-80ce-b69e-de9fbc20f4b0" class="" dir="auto">二、作品主題：CITY FREQUENCY</h2><h3 id="41cc180d-3821-807c-822d-cab82db1e148" class="" dir="auto">1. 品牌基本設定</h3><table id="41cc180d-3821-80d3-b26a-c75efe58dcd2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cc180d-3821-80aa-bd88-c3e581361304" dir="ltr"><th id="[eyh" class="simple-table-header-color simple-table-header">項目</th><th id="hJyD" class="simple-table-header-color simple-table-header">內容</th></tr></thead><tbody><tr id="41cc180d-3821-804f-a9c3-f3ded6057849" dir="ltr"><td id="[eyh" class="">品牌名稱</td><td id="hJyD" class="">CITY FREQUENCY</td></tr><tr id="41cc180d-3821-80e6-a47c-cdb4e659c132" dir="ltr"><td id="[eyh" class="">中文名稱</td><td id="hJyD" class="">城市頻率</td></tr><tr id="41cc180d-3821-8079-9b9e-e6f63cae6637" dir="ltr"><td id="[eyh" class="">品牌類型</td><td id="hJyD" class="">音樂與城市文化活動品牌</td></tr><tr id="41cc180d-3821-8098-8242-ecec76bb31a6" dir="ltr"><td id="[eyh" class="">品牌所在地</td><td id="hJyD" class="">台北</td></tr><tr id="41cc180d-3821-8090-9df6-c9a08191d438" dir="ltr"><td id="[eyh" class="">核心概念</td><td id="hJyD" class="">透過音樂連結城市、人與不同文化</td></tr><tr id="41cc180d-3821-809f-9770-ded25224bede" dir="ltr"><td id="[eyh" class="">主要受眾</td><td id="hJyD" class="">音樂愛好者、城市探索者、年輕創意族群</td></tr><tr id="41cc180d-3821-80cd-a81c-f6ea107ba6f7" dir="ltr"><td id="[eyh" class="">品牌調性</td><td id="hJyD" class="">活潑、多元、明亮、有趣、具有設計感</td></tr></tbody></table><h3 id="41cc180d-3821-8093-87ec-d95fa5282810" class="" dir="auto">2. 品牌核心概念</h3><p id="41cc180d-3821-80f5-88ed-db3b1a577b58" class="" dir="auto"><strong>One city, many frequencies.</strong></p><p id="41cc180d-3821-80f4-a5ad-eaf36d794edb" class="" dir="auto">一座城市，存在著許多不同的頻率。</p><p id="41cc180d-3821-80ae-9af1-f0e18f997cfe" class="" dir="auto">每個人都有自己的生活節奏、音樂喜好與文化體驗。城市中的街道、建築、人群與聲音，構成了各式各樣的城市頻率。</p><p id="41cc180d-3821-8086-be9b-d7ca0a74fde1" class="" dir="auto">CITY FREQUENCY 希望以音樂作為連結，將不同的音樂風格、城市文化與生活方式聚集在一起，讓人們在城市中探索、交流，找到屬於自己的頻率。</p><h3 id="41cc180d-3821-802c-ae24-d871348db0bb" class="" dir="auto">3. 品牌標語</h3><p id="41cc180d-3821-80c5-8cce-d888ed27ae35" class="" dir="auto"><strong>FEEL THE CITY. FIND YOUR FREQUENCY.</strong></p><p id="41cc180d-3821-80f1-9d85-c23e271bee22" class="" dir="auto">感受城市，找到屬於你的頻率。</p><h3 id="41cc180d-3821-8004-868a-e717c9401e63" class="" dir="auto">4. 品牌核心價值</h3><ul id="41cc180d-3821-8027-b49c-ef55e44a9c00" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Diversity｜多元：</strong> 接納不同音樂類型、文化與生活風格。</li></ul><ul id="41cc180d-3821-80bb-9150-c314d7b0dfda" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Energy｜活力：</strong> 展現音樂與城市生活的能量。</li></ul><ul id="41cc180d-3821-80e7-aebe-cb3a9b210472" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Connection｜連結：</strong> 透過音樂建立人與人、文化與城市之間的關係。</li></ul><h3 id="41cc180d-3821-80a8-b49d-d34487ed61ac" class="" dir="auto">5. 品牌活動延伸</h3><p id="41cc180d-3821-80ee-a3cc-fee4e08ba8e3" class="" dir="auto">未來可以將 CITY FREQUENCY 發展成不同類型的活動系列：</p><table id="41cc180d-3821-80c3-8d00-d7afa731e364" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cc180d-3821-802f-81c1-c7651bfa6621" dir="ltr"><th id="ea;s" class="simple-table-header-color simple-table-header">系列名稱</th><th id="aDNn" class="simple-table-header-color simple-table-header">活動內容</th></tr></thead><tbody><tr id="41cc180d-3821-80c9-9353-fd7b066a7cd1" dir="ltr"><td id="ea;s" class="">CF LIVE</td><td id="aDNn" class="">現場演出、音樂表演、Live 活動</td></tr><tr id="41cc180d-3821-80fd-8572-d9d068764844" dir="ltr"><td id="ea;s" class="">CF STREET</td><td id="aDNn" class="">街頭文化、市集、城市快閃活動</td></tr><tr id="41cc180d-3821-80c9-b189-c1614db18077" dir="ltr"><td id="ea;s" class="">CF LAB</td><td id="aDNn" class="">音樂與藝術、設計、創意跨界合作</td></tr><tr id="41cc180d-3821-80bd-bda2-ef75ac1dda2b" dir="ltr"><td id="ea;s" class="">CF ROUTE</td><td id="aDNn" class="">城市音樂探索、音樂地圖、特色空間串聯</td></tr></tbody></table><p id="41cc180d-3821-80e2-aaf5-e14ad5946b14" class="" dir="auto">這些系列可以共享同一套品牌識別，但透過不同的主視覺、圖像與配色呈現各自的特色。</p><hr id="41cc180d-3821-8046-b661-ece35195e5a8" dir="auto"/><h2 id="41cc180d-3821-80d3-a8f6-e623363d591d" class="" dir="auto">三、視覺風格定位</h2><h3 id="41cc180d-3821-8066-91a0-cdd27742ff5c" class="" dir="auto">1. 整體設計方向</h3><p id="41cc180d-3821-80da-a8db-f0f69d4f9cdc" class="" dir="auto">目前確立的方向：</p><p id="41cc180d-3821-8050-afe7-e73f7ba7e061" class="" dir="auto"><strong>幾何圖形 × 扁平插畫 × 大型主視覺</strong></p><p id="41cc180d-3821-8084-b133-c4f7f16e4f74" class="" dir="auto">希望整體呈現當代、明亮、活潑且具有設計感的音樂文化品牌形象。</p><p id="41cc180d-3821-8046-912e-c2acffa6114a" class="" dir="auto">視覺上偏好簡單的圖像符號搭配鮮明多彩的色塊，以簡潔的文字和有趣的構圖形成完整畫面。</p><p id="41cc180d-3821-80aa-aa5f-f4ec39ea959b" class="" dir="auto">不希望過度走向傳統搖滾、龐克或地下街頭文化風格，而是希望呈現比較親切、有趣、活潑，並且具有完整設計感的視覺識別。</p><h3 id="41cc180d-3821-8047-b5a7-f2b29dad656c" class="" dir="auto">2. 視覺關鍵字</h3><ul id="41cc180d-3821-8031-8319-e54919d1a6b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Colorful｜多彩</li></ul><ul id="41cc180d-3821-8077-b2d1-fc1f685b98ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Geometric｜幾何</li></ul><ul id="41cc180d-3821-80a5-a2b8-d902013aa3fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Flat Illustration｜扁平插畫</li></ul><ul id="41cc180d-3821-8093-bf4d-ff704c07e852" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Playful｜活潑、有趣</li></ul><ul id="41cc180d-3821-8041-a4b4-ca21924329e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bold Composition｜鮮明構圖</li></ul><ul id="41cc180d-3821-80da-9cf7-f81d6487b931" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Modular｜模組化</li></ul><ul id="41cc180d-3821-80c9-9e62-e91363d5423f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Contemporary｜當代設計感</li></ul><h3 id="41cc180d-3821-80d8-b413-f578ea5706e5" class="" dir="auto">3. 造型語言：幾何圖形與扁平插畫混合</h3><p id="41cc180d-3821-80bf-a1f8-cd653c58b54b" class="" dir="auto">將幾何圖形作為主要造型基礎，再透過扁平插畫增加物件的辨識度。</p><p id="41cc180d-3821-8090-92a5-ced3ce50f1ea" class="" dir="auto"><strong>幾何圖形：</strong></p><ul id="41cc180d-3821-80df-890c-e259ac3bb167" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓形、方形、弧形、線條。</li></ul><ul id="41cc180d-3821-809a-bee9-eca3eb770bcd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡單的幾何色塊。</li></ul><ul id="41cc180d-3821-8074-9b18-fb67211ad832" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放射狀圖形、圓弧與抽象符號。</li></ul><ul id="41cc180d-3821-80b4-9ff2-e5a20900eb8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">透過形狀組合建立畫面節奏。</li></ul><p id="41cc180d-3821-805c-8c5e-c769669d58c9" class="" dir="auto"><strong>扁平插畫：</strong></p><ul id="41cc180d-3821-809f-b9d3-dbc2b49dde9e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">吉他、麥克風、喇叭、耳機。</li></ul><ul id="41cc180d-3821-805b-91f1-dec1ce3f1940" class="bulleted-list" dir="auto"><li style="list-style-type:disc">唱片、鼓、音響等音樂物件。</li></ul><ul id="41cc180d-3821-809d-b79e-d6c87f38a30e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建築、窗戶、路牌、捷運等城市元素。</li></ul><p id="41cc180d-3821-804c-9dc7-c028c79f0bcb" class="" dir="auto"><strong>造型融合方式：</strong></p><p id="41cc180d-3821-8035-b3e0-c6143be9e4c1" class="" dir="auto">不是單純將幾何圖形與插畫並列，而是讓幾何形狀成為物件造型的一部分。</p><p id="41cc180d-3821-80a8-b56a-d8009d621132" class="" dir="auto">例如：</p><ul id="41cc180d-3821-8052-9705-d83d3afdaf25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">吉他以幾何色塊構成琴身。</li></ul><ul id="41cc180d-3821-8037-ba5f-e99660c7547d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喇叭搭配圓形與放射狀圖形。</li></ul><ul id="41cc180d-3821-802d-a47c-d05892c9b6b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建築物拆解成方形、長方形與窗戶符號。</li></ul><ul id="41cc180d-3821-8077-ac35-de510c64e1ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">音樂物件與城市元素組合成新的抽象圖像。</li></ul><p id="41cc180d-3821-80c2-a113-ed52c5c4c585" class="" dir="auto">希望建立一套具有一致性的圖像語言，而不是直接使用不同風格的現成插畫素材。</p><h3 id="41cc180d-3821-8082-8ed2-cfced3b9ad46" class="" dir="auto">4. 畫面構圖：大型圖像搭配少量文字</h3><p id="41cc180d-3821-8076-87e3-dcc4d4494e22" class="" dir="auto">目前偏好的主要構圖形式：</p><p id="41cc180d-3821-8000-89d3-e93028ece0cc" class="" dir="auto"><strong>一個大型主圖像＋少量文字＋適當留白。</strong></p><p id="41cc180d-3821-8041-8723-fa107b42bf25" class="" dir="auto">設計原則：</p><ul id="41cc180d-3821-8018-b1b5-d68102641eb4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主圖像佔據畫面主要比例，成為第一視覺焦點。</li></ul><ul id="41cc180d-3821-80f4-8dd8-c6b09b620e53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱 CITY FREQUENCY 作為固定識別。</li></ul><ul id="41cc180d-3821-8052-9aa8-f9b02f66eaf8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動資訊簡潔排列，避免過多文字。</li></ul><ul id="41cc180d-3821-80b6-b6d0-fb8b4231ae88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留適當留白，讓主體更加突出。</li></ul><ul id="41cc180d-3821-8079-9777-d746fb0bc06c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可利用少量幾何色塊與小圖像補充畫面節奏。</li></ul><p id="41cc180d-3821-80fd-b0af-cfd559789ab7" class="" dir="auto">主圖像可以隨著不同活動主題改變，但整體構圖邏輯與視覺規則維持一致。</p><h3 id="41cc180d-3821-80d1-b242-ed11090f5978" class="" dir="auto">5. 色彩規劃</h3><p id="41cc180d-3821-80c3-9a0d-f19799f7198b" class="" dir="auto">整體希望採用明亮、鮮豔且多元的配色，讓品牌呈現活潑、年輕與充滿能量的印象。</p><p id="41cc180d-3821-80dc-88f0-f719de7092ba" class="" dir="auto">初步色彩方向：</p><table id="41cc180d-3821-801e-8cdf-d29cb25a3df5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cc180d-3821-8074-b2ee-f034a4925d87" dir="ltr"><th id="iU}H" class="simple-table-header-color simple-table-header">色彩</th><th id="wsPq" class="simple-table-header-color simple-table-header">色碼</th><th id="}ApD" class="simple-table-header-color simple-table-header">角色</th></tr></thead><tbody><tr id="41cc180d-3821-807b-9eba-c3f700fe5423" dir="ltr"><td id="iU}H" class="">珊瑚紅</td><td id="wsPq" class="">#F45B4F</td><td id="}ApD" class="">核心色</td></tr><tr id="41cc180d-3821-80a5-aaaf-eca082f3fd43" dir="ltr"><td id="iU}H" class="">明亮黃</td><td id="wsPq" class="">#F6D84A</td><td id="}ApD" class="">核心色</td></tr><tr id="41cc180d-3821-80e1-a1fc-cb9a172b8db4" dir="ltr"><td id="iU}H" class="">亮藍</td><td id="wsPq" class="">#3984D8</td><td id="}ApD" class="">核心色</td></tr><tr id="41cc180d-3821-80f2-8536-ec4b7c4441c0" dir="ltr"><td id="iU}H" class="">草綠</td><td id="wsPq" class="">#64B98A</td><td id="}ApD" class="">輔助色</td></tr><tr id="41cc180d-3821-801c-bf01-c046e9e5f732" dir="ltr"><td id="iU}H" class="">粉紅</td><td id="wsPq" class="">#E986B9</td><td id="}ApD" class="">輔助色</td></tr><tr id="41cc180d-3821-8003-afcf-ebd9ed4e71a3" dir="ltr"><td id="iU}H" class="">薰衣草紫</td><td id="wsPq" class="">#A68BDA</td><td id="}ApD" class="">輔助色</td></tr><tr id="41cc180d-3821-80e5-9f17-d72e5cf59707" dir="ltr"><td id="iU}H" class="">橘色</td><td id="wsPq" class="">#F49B43</td><td id="}ApD" class="">輔助色</td></tr><tr id="41cc180d-3821-8092-98d4-f758d7228b68" dir="ltr"><td id="iU}H" class="">暖白</td><td id="wsPq" class="">#F4F0E5</td><td id="}ApD" class="">背景色</td></tr></tbody></table><p id="41cc180d-3821-80ef-a529-cbfe5b541a6d" class="" dir="auto">以上為初步提案，尚未定稿。</p><p id="41cc180d-3821-80eb-80d3-eacf492e33a8" class="" dir="auto"><strong>配色原則：</strong></p><ul id="41cc180d-3821-80aa-88df-db761708672e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建立品牌核心色與輔助色。</li></ul><ul id="41cc180d-3821-802f-9ebd-efc1d2374d58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每張作品設定一個主要色彩，避免所有顏色平均分配。</li></ul><ul id="41cc180d-3821-80ba-be8d-c6811488d39f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以主色決定畫面整體印象，輔助色豐富圖像，強調色用於局部細節。</li></ul><ul id="41cc180d-3821-8079-9d3f-d2200731f548" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同活動系列可以有自己的代表配色，但仍需維持品牌整體色彩邏輯。</li></ul><hr id="41cc180d-3821-8049-ac1c-eef7963b79cf" dir="auto"/><h2 id="41cc180d-3821-803a-b5a7-d5a65ec14c06" class="" dir="auto">四、圖像識別系統規劃</h2><p id="41cc180d-3821-8093-9d26-d2f28d51cf31" class="" dir="auto">希望 CITY FREQUENCY 不只是幾張風格相近的海報，而是一套可以持續延伸的品牌視覺識別系統。</p><h3 id="41cc180d-3821-80a5-8b98-cf35b7f72e59" class="" dir="auto">1. Logo 品牌標誌</h3><ul id="41cc180d-3821-8096-a9b3-f1246471edb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以 CITY FREQUENCY 字標為主。</li></ul><ul id="41cc180d-3821-808d-b41b-fd89aca450db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以搭配 CF 符號作為輔助識別。</li></ul><ul id="41cc180d-3821-805c-8e2e-c9a1ff7b5666" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體以現代無襯線體為主要方向。</li></ul><ul id="41cc180d-3821-805f-b4ff-fe6c5f3737e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可透過字距、排列方式、局部幾何變化建立特色。</li></ul><ul id="41cc180d-3821-80c6-9dc9-caba5486d840" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要考量不同尺寸與媒介的使用情境。</li></ul><h3 id="41cc180d-3821-8036-8d03-e923a783f23f" class="" dir="auto">2. Icon 圖像系統</h3><p id="41cc180d-3821-8059-803d-dfcd4a0f3172" class="" dir="auto">建立一套統一風格的音樂與城市圖像。</p><p id="41cc180d-3821-8099-8758-f1d9a17c78e0" class="" dir="auto">初步圖像清單：</p><ul id="41cc180d-3821-803f-8889-f3d43929b613" class="bulleted-list" dir="auto"><li style="list-style-type:disc">吉他</li></ul><ul id="41cc180d-3821-80ec-82f2-cf987ea30033" class="bulleted-list" dir="auto"><li style="list-style-type:disc">麥克風</li></ul><ul id="41cc180d-3821-8073-b337-e87042b09304" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喇叭</li></ul><ul id="41cc180d-3821-8026-b2f2-c4497bb9f70e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耳機</li></ul><ul id="41cc180d-3821-80e0-b396-dd66b30e8a8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">唱片</li></ul><ul id="41cc180d-3821-80df-b72b-c8ac7624be51" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鼓</li></ul><ul id="41cc180d-3821-8035-a252-d5eefff2f299" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建築物</li></ul><ul id="41cc180d-3821-8081-9ecb-d264c0a51688" class="bulleted-list" dir="auto"><li style="list-style-type:disc">捷運</li></ul><ul id="41cc180d-3821-80e4-b8a0-ed94fed07602" class="bulleted-list" dir="auto"><li style="list-style-type:disc">路牌</li></ul><p id="41cc180d-3821-807c-ad8c-cf348b1ac220" class="" dir="auto">這些圖像需要統一輪廓、比例、線條粗細與細節程度。</p><h3 id="41cc180d-3821-80a5-ad0b-e40c2412910d" class="" dir="auto">3. Graphic Elements 輔助圖形</h3><p id="41cc180d-3821-802a-bb98-cdd7a7d57fd1" class="" dir="auto">從音樂、聲音與城市概念延伸出：</p><ul id="41cc180d-3821-80ca-a985-c4c66a39f87e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">圓弧與放射線。</li></ul><ul id="41cc180d-3821-8018-a6b0-cfa0b75bf677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聲波與節奏符號。</li></ul><ul id="41cc180d-3821-80dd-a76c-f9e371bb0372" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何色塊。</li></ul><ul id="41cc180d-3821-802e-a3a2-d4e70bf07e15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">抽象化的音樂符號。</li></ul><ul id="41cc180d-3821-8061-8102-d8b21be71778" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可重複組合的視覺模組。</li></ul><p id="41cc180d-3821-80a5-84dc-dce815b90b8d" class="" dir="auto">輔助圖形可以獨立使用，也可以搭配主要圖像，增加識別系統的變化性。</p><h3 id="41cc180d-3821-80dd-bbd8-cbddc5743122" class="" dir="auto">4. Layout 排版系統</h3><p id="41cc180d-3821-802e-a237-f10539869758" class="" dir="auto">建立固定的資訊與圖像配置規則，延伸至：</p><ul id="41cc180d-3821-8084-81e3-eb955f0442aa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">直式活動海報。</li></ul><ul id="41cc180d-3821-8000-8224-ed6fe3869014" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橫式宣傳圖。</li></ul><ul id="41cc180d-3821-80d5-ac68-ec719f28d285" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文。</li></ul><ul id="41cc180d-3821-80c1-b2f3-dbfd4cec05fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動資訊版型。</li></ul><ul id="41cc180d-3821-80d4-9726-c2ddd3b65dd5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動手冊與票券。</li></ul><h3 id="41cc180d-3821-8045-9773-c26ca5be9da6" class="" dir="auto">5. Application 應用延伸</h3><p id="41cc180d-3821-80d2-97e5-c7456c096e1b" class="" dir="auto">預計呈現的品牌應用：</p><ul id="41cc180d-3821-806e-9d63-ff6bb7c93ab3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌主視覺海報。</li></ul><ul id="41cc180d-3821-808e-8c41-c78413e5fc55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同活動系列的宣傳海報。</li></ul><ul id="41cc180d-3821-80fc-89bd-f8ce1407b401" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群宣傳素材。</li></ul><ul id="41cc180d-3821-801c-8fc6-cf6e8e24e9a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動票券。</li></ul><ul id="41cc180d-3821-8053-916c-d648e265beca" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動手冊。</li></ul><ul id="41cc180d-3821-80a4-94a0-da402982458c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場指標與視覺佈置。</li></ul><ul id="41cc180d-3821-80e8-bc5f-cfe56905d010" class="bulleted-list" dir="auto"><li style="list-style-type:disc">周邊商品。</li></ul><ul id="41cc180d-3821-8071-808a-ff403c509982" class="bulleted-list" dir="auto"><li style="list-style-type:disc">動態視覺。</li></ul><p id="41cc180d-3821-80b3-a513-e1f0b819b057" class="" dir="auto">攝影與動態設計作為品牌識別的延伸，而非取代主要的平面圖像系統。</p><hr id="41cc180d-3821-80bb-bbab-e0b55be63813" dir="auto"/><h2 id="41cc180d-3821-806a-82ee-db5196f271d1" class="" dir="auto">五、品牌圖像分類</h2><p id="41cc180d-3821-80d6-b1f3-e9ee4a76fd14" class="" dir="auto">為了讓品牌圖像具有概念上的完整性，可以將圖像分成三個主要類別：</p><h3 id="41cc180d-3821-802a-8696-d5a361cd97e6" class="" dir="auto">MUSIC｜音樂</h3><p id="41cc180d-3821-8038-8fbb-f46839d7237d" class="" dir="auto">代表音樂、樂器與表演文化。</p><p id="41cc180d-3821-8087-93d5-d7e19cf31f71" class="" dir="auto">例如：吉他、喇叭、麥克風、耳機、唱片。</p><h3 id="41cc180d-3821-80f1-b006-eef7fcc7bffe" class="" dir="auto">CITY｜城市</h3><p id="41cc180d-3821-8016-8988-ea6de093f88c" class="" dir="auto">代表台北的城市空間與日常生活。</p><p id="41cc180d-3821-80e4-8c98-da6eac854f7f" class="" dir="auto">例如：建築物、捷運、路牌、街道、窗戶、交通工具。</p><h3 id="41cc180d-3821-802e-8bcc-e3fcaa595a49" class="" dir="auto">FREQUENCY｜頻率</h3><p id="41cc180d-3821-80cb-8e29-c2a54b541f30" class="" dir="auto">代表聲音、節奏、傳播與人與人之間的連結。</p><p id="41cc180d-3821-80b2-bc29-f674bf77299f" class="" dir="auto">例如：聲波、圓弧、放射線、重複圖形、抽象幾何符號。</p><p id="41cc180d-3821-801e-bdc6-fc2843aaf714" class="" dir="auto">三類圖像可以獨立使用，也可以互相組合。</p><p id="41cc180d-3821-80a5-beef-d1fc5abfd834" class="" dir="auto">例如：</p><ul id="41cc180d-3821-807b-8b98-de4620627e91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以大型喇叭作為主體，搭配城市建築與聲波。</li></ul><ul id="41cc180d-3821-8009-8bc1-f211b97d2036" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將唱片與城市街道結合，表現音樂與生活的交會。</li></ul><ul id="41cc180d-3821-80cb-99fb-da039d455b76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以耳機為主體，延伸出每個人都有不同城市頻率的概念。</li></ul><p id="41cc180d-3821-80f8-9413-c48fa8c0469b" class="" dir="auto">如此一來，品牌名稱中的 MUSIC、CITY、FREQUENCY 三個概念都能轉化為視覺元素。</p><hr id="41cc180d-3821-80a7-acd9-ffec22945314" dir="auto"/><h2 id="41cc180d-3821-800a-bc99-f8f0c54cca3d" class="" dir="auto">六、設計時需要注意的事項</h2><h3 id="41cc180d-3821-8099-8ef6-f473fe49e10f" class="" dir="auto">1. 圖像風格一致性</h3><p id="41cc180d-3821-8024-ae33-d3c7f77b99f8" class="" dir="auto">即使每張作品使用不同圖像，也需要維持：</p><ul id="41cc180d-3821-80d2-a67a-ec990a2edcab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相近的輪廓與造型比例。</li></ul><ul id="41cc180d-3821-80a5-abb2-f5b891ed9648" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一致的線條粗細。</li></ul><ul id="41cc180d-3821-805b-821d-fd413f4dd697" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一的色塊處理方式。</li></ul><ul id="41cc180d-3821-806b-9cbf-f80930b7f5f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相近的細節程度。</li></ul><ul id="41cc180d-3821-8064-9bce-d4b8a520e0b9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">相同的幾何與插畫融合邏輯。</li></ul><p id="41cc180d-3821-8086-85e3-dc26dc138402" class="" dir="auto">幾何圖形與扁平插畫混合，不代表兩種風格各佔一半。建議以幾何圖形為造型基礎，再透過插畫增加辨識度。</p><h3 id="41cc180d-3821-80f7-b2be-e068af6d0a7d" class="" dir="auto">2. 色彩主次</h3><p id="41cc180d-3821-803a-8d01-ecfc25fd7528" class="" dir="auto">避免每張作品都同時使用大量高彩度顏色。</p><p id="41cc180d-3821-80c7-927c-e93c6c6a5d6b" class="" dir="auto">可以先建立：</p><ul id="41cc180d-3821-8015-b942-f4768570e90e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">主色：決定畫面整體印象。</li></ul><ul id="41cc180d-3821-80c7-9fe8-dca0506cc54c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">輔助色：豐富主圖像與色塊。</li></ul><ul id="41cc180d-3821-8079-84ff-c25fedc3ed7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">強調色：用於局部細節與視覺焦點。</li></ul><p id="41cc180d-3821-802f-b85c-e0572afc1366" class="" dir="auto">不同活動系列可以使用不同配色，但要維持一致的色彩邏輯。</p><h3 id="41cc180d-3821-8086-b5da-f938162d6e3c" class="" dir="auto">3. 主圖像需要有概念</h3><p id="41cc180d-3821-80db-b043-cc3e11bb82ca" class="" dir="auto">大型圖像不應該只是裝飾，而是需要傳達品牌或活動的概念。</p><p id="41cc180d-3821-8047-a373-c0febab92f27" class="" dir="auto">例如：</p><table id="41cc180d-3821-80aa-ba6d-d6ae4ccdacd2" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cc180d-3821-803a-bc3c-c44fd84b2239" dir="ltr"><th id="h?\k" class="simple-table-header-color simple-table-header">圖像</th><th id="OiVk" class="simple-table-header-color simple-table-header">概念延伸</th></tr></thead><tbody><tr id="41cc180d-3821-8040-a42f-c841cff6f6d1" dir="ltr"><td id="h?\k" class="">喇叭</td><td id="OiVk" class="">城市聲音向外擴散</td></tr><tr id="41cc180d-3821-803a-93b6-eee68985805a" dir="ltr"><td id="h?\k" class="">吉他</td><td id="OiVk" class="">不同音樂風格的交會</td></tr><tr id="41cc180d-3821-80d7-a9d4-c5a8ef2e9291" dir="ltr"><td id="h?\k" class="">唱片</td><td id="OiVk" class="">音樂與生活的循環</td></tr><tr id="41cc180d-3821-80db-a1f2-d611a8be4bf9" dir="ltr"><td id="h?\k" class="">耳機</td><td id="OiVk" class="">每個人都有自己的城市頻率</td></tr><tr id="41cc180d-3821-8021-b58f-e11717d6edae" dir="ltr"><td id="h?\k" class="">建築物</td><td id="OiVk" class="">城市空間承載不同文化</td></tr><tr id="41cc180d-3821-8043-8114-e63707b8d3bc" dir="ltr"><td id="h?\k" class="">麥克風</td><td id="OiVk" class="">人與人透過音樂連結</td></tr></tbody></table><p id="41cc180d-3821-804f-9e23-c6476e39ac5d" class="" dir="auto">可以嘗試物件變形、物件組合與抽象化，而不只是直接描繪物件。</p><h3 id="41cc180d-3821-80d4-b5b0-ce551ceba3e1" class="" dir="auto">4. 留白與裝飾的平衡</h3><p id="41cc180d-3821-8018-b9c3-fefb006299c3" class="" dir="auto">畫面可以有豐富的小細節，但不能讓所有元素都搶奪注意力。</p><p id="41cc180d-3821-8071-aee1-fee4bdf5aa9b" class="" dir="auto">建議分成三個層級：</p><ol type="1" id="41cc180d-3821-8057-a84c-d1934270104c" class="numbered-list" start="1" dir="auto"><li>主要元素：大型主圖像，吸引視線。</li></ol><ol type="1" id="41cc180d-3821-8011-896b-e27297ff4a04" class="numbered-list" start="2" dir="auto"><li>次要元素：幾何色塊與小圖像，補充畫面節奏。</li></ol><ol type="1" id="41cc180d-3821-809f-af15-f65e0c312773" class="numbered-list" start="3" dir="auto"><li>資訊元素：品牌名稱與活動資訊，確保閱讀性。</li></ol><p id="41cc180d-3821-80a1-8823-e84464dee13d" class="" dir="auto">留白也是構圖的一部分，不需要為了填滿畫面而加入過多裝飾。</p><h3 id="41cc180d-3821-80fb-82ef-d4078ac16b0c" class="" dir="auto">5. 品牌辨識度</h3><p id="41cc180d-3821-8056-bf5c-c86d97a50e74" class="" dir="auto">不能只靠顏色讓人辨認品牌。</p><p id="41cc180d-3821-806a-993c-c1ba401fbe26" class="" dir="auto">需要建立三個固定元素：</p><ul id="41cc180d-3821-8053-a38c-d6cc7f8078e1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定字標：CITY FREQUENCY 的字體、字距與使用方式。</li></ul><ul id="41cc180d-3821-80d5-9aa3-efd76b640127" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定圖像語言：插畫輪廓、幾何造型與色塊規則。</li></ul><ul id="41cc180d-3821-8030-a58e-e0b93f33e257" class="bulleted-list" dir="auto"><li style="list-style-type:disc">固定版面邏輯：主圖像、標題與活動資訊的配置原則。</li></ul><p id="41cc180d-3821-80df-8b92-f08eda8daf66" class="" dir="auto">即使不同活動的圖像與配色有所變化，也要能看出它們屬於同一個品牌。</p><hr id="41cc180d-3821-80ed-938a-ff16392b992f" dir="auto"/><h2 id="41cc180d-3821-800a-92f5-fd13ccfcda41" class="" dir="auto">七、作品集與競賽呈現方向</h2><p id="41cc180d-3821-805b-9af4-e654807731fa" class="" dir="auto">希望透過作品集讓評審看見的不只是最終視覺成果，也包含完整的設計思考與執行過程。</p><table id="41cc180d-3821-8066-a91a-fb8b6596087a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41cc180d-3821-8006-9cca-edde8cb32106" dir="ltr"><th id="^K`t" class="simple-table-header-color simple-table-header">評估面向</th><th id="PO`z" class="simple-table-header-color simple-table-header">需要呈現的內容</th></tr></thead><tbody><tr id="41cc180d-3821-80e2-a04f-da6ad05105fb" dir="ltr"><td id="^K`t" class="">概念完整性</td><td id="PO`z" class="">品牌發想、核心理念、品牌定位</td></tr><tr id="41cc180d-3821-8053-ba4f-d2e5b83db357" dir="ltr"><td id="^K`t" class="">視覺獨特性</td><td id="PO`z" class="">原創圖像、色彩與造型語言</td></tr><tr id="41cc180d-3821-809d-ab22-f8cc8fff6545" dir="ltr"><td id="^K`t" class="">系統性</td><td id="PO`z" class="">Logo、圖像、色彩、排版規則</td></tr><tr id="41cc180d-3821-80a5-b882-eebc5a336a20" dir="ltr"><td id="^K`t" class="">延展性</td><td id="PO`z" class="">不同活動系列與媒介的應用</td></tr><tr id="41cc180d-3821-80c6-865a-d0e7d7332408" dir="ltr"><td id="^K`t" class="">執行品質</td><td id="PO`z" class="">印刷、尺寸、資訊層級與細節</td></tr></tbody></table><h3 id="41cc180d-3821-8095-9d0a-f34b49c9295f" class="" dir="auto">建議呈現的作品內容</h3><ol type="1" id="41cc180d-3821-801a-afae-ecdee378e537" class="numbered-list" start="1" dir="auto"><li>品牌背景與概念發想。</li></ol><ol type="1" id="41cc180d-3821-8026-a320-d8972d0f64f1" class="numbered-list" start="2" dir="auto"><li>品牌定位、受眾與核心價值。</li></ol><ol type="1" id="41cc180d-3821-805d-9b8b-e1a289441dd0" class="numbered-list" start="3" dir="auto"><li>Moodboard 與視覺方向探索。</li></ol><ol type="1" id="41cc180d-3821-8010-90f5-e849c0dc5271" class="numbered-list" start="4" dir="auto"><li>Logo 與品牌標誌設計。</li></ol><ol type="1" id="41cc180d-3821-8027-b48f-d7360be1f431" class="numbered-list" start="5" dir="auto"><li>色彩與字體規劃。</li></ol><ol type="1" id="41cc180d-3821-80bc-b2f0-f150c9e28e8d" class="numbered-list" start="6" dir="auto"><li>Icon 與圖像識別系統。</li></ol><ol type="1" id="41cc180d-3821-80fa-b9d7-c326248cf8c3" class="numbered-list" start="7" dir="auto"><li>品牌主視覺海報。</li></ol><ol type="1" id="41cc180d-3821-8022-9502-ea97240e2f43" class="numbered-list" start="8" dir="auto"><li>不同活動系列的視覺延伸。</li></ol><ol type="1" id="41cc180d-3821-808d-9788-d6f0e10bf450" class="numbered-list" start="9" dir="auto"><li>社群宣傳與活動應用。</li></ol><ol type="1" id="41cc180d-3821-8048-9155-ca23cd097366" class="numbered-list numbered-list-digits-2" start="10" dir="auto"><li>攝影或動態視覺延伸。</li></ol><hr id="41cc180d-3821-8006-9c4f-f56fcc7571a4" dir="auto"/><h2 id="41cc180d-3821-80c5-9509-d5632413d36d" class="" dir="auto">八、下一階段工作規劃</h2><p id="41cc180d-3821-8061-a86a-f97beb64b1e6" class="" dir="auto">目前已經確立品牌概念與初步視覺方向，接下來建議依照以下順序執行。</p><h3 id="41cc180d-3821-8003-8144-e5c249998f54" class="" dir="auto">Phase 1｜Moodboard 完整版</h3><p id="41cc180d-3821-80a5-9e56-e0b18627b0d6" class="" dir="auto">蒐集約 15–20 張參考圖，分成：</p><ul id="41cc180d-3821-80d4-80f4-d01c09652289" class="bulleted-list" dir="auto"><li style="list-style-type:disc">造型風格。</li></ul><ul id="41cc180d-3821-8042-9e3e-fd46e3a512a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">色彩配置。</li></ul><ul id="41cc180d-3821-8039-bc0f-c27ae1cee55c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">構圖方式。</li></ul><ul id="41cc180d-3821-80b6-8041-ff569662d50e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">字體與排版。</li></ul><ul id="41cc180d-3821-8090-8d22-fb29cd2b82c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌應用。</li></ul><p id="41cc180d-3821-8010-a10c-dff4d13a0c60" class="" dir="auto">從參考作品中找出共同的視覺特徵，確立最終風格。</p><h3 id="41cc180d-3821-80c2-acad-e62756ac4455" class="" dir="auto">Phase 2｜圖像語言測試</h3><p id="41cc180d-3821-8093-a617-c0bce3f7db78" class="" dir="auto">先製作 6–8 個代表性圖像：</p><ul id="41cc180d-3821-809c-bdad-dd50cdd7f1e6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">吉他</li></ul><ul id="41cc180d-3821-80fe-905c-d941c9320580" class="bulleted-list" dir="auto"><li style="list-style-type:disc">喇叭</li></ul><ul id="41cc180d-3821-807d-ab88-f006aa45d852" class="bulleted-list" dir="auto"><li style="list-style-type:disc">唱片</li></ul><ul id="41cc180d-3821-80a5-9118-c24a56dca06e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">麥克風</li></ul><ul id="41cc180d-3821-804e-803e-d47b039a23d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">耳機</li></ul><ul id="41cc180d-3821-80cf-b152-c2b07ee32cad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建築</li></ul><ul id="41cc180d-3821-80b2-b2fd-d087379ca7de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">捷運</li></ul><ul id="41cc180d-3821-8033-9152-f6315abc4b61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">聲音符號</li></ul><p id="41cc180d-3821-8001-83a1-dcdc8a89f97a" class="" dir="auto">測試幾何圖形與扁平插畫的融合方式，並確立圖像規則。</p><h3 id="41cc180d-3821-809d-9f82-cba8d620120b" class="" dir="auto">Phase 3｜Logo 與字體設定</h3><p id="41cc180d-3821-80c6-a936-deaceeb148b4" class="" dir="auto">設計 CITY FREQUENCY 字標與 CF 輔助標誌，確認字體、字距、排列方式與使用規範。</p><h3 id="41cc180d-3821-8088-b952-eef2e6b8c5c1" class="" dir="auto">Phase 4｜品牌主視覺測試</h3><p id="41cc180d-3821-80a8-aaaa-fc3566ba4435" class="" dir="auto">先選擇一個代表性圖像，製作第一張品牌概念主視覺海報。</p><p id="41cc180d-3821-80b6-a2de-fd98715e5af1" class="" dir="auto">建議以「聲音在城市中擴散」作為初步概念，將大型音樂物件作為視覺中心，結合城市建築、聲音符號與幾何色塊。</p><h3 id="41cc180d-3821-8015-922e-c1cdd74289c2" class="" dir="auto">Phase 5｜識別系統延伸</h3><p id="41cc180d-3821-80de-a079-ca250b10f109" class="" dir="auto">將相同的圖像、色彩與排版規則延伸至不同活動系列，測試系統是否具有一致性與變化性。</p><h3 id="41cc180d-3821-808e-98d0-e7d657728ff4" class="" dir="auto">Phase 6｜作品集整理與參賽準備</h3><p id="41cc180d-3821-802b-96d0-f4068a1edc34" class="" dir="auto">整理設計發想、過程、規範與應用成果，並依照青春設計節 2027 年度簡章調整作品呈現方式。</p><hr id="41cc180d-3821-80e5-86b5-fb33a0976bd0" dir="auto"/><h2 id="41cc180d-3821-802a-a94d-e6aa991d8b4f" class="" dir="auto">九、目前已確立的設計原則</h2><ol type="1" id="41cc180d-3821-8003-8549-c3b6da03111f" class="numbered-list" start="1" dir="auto"><li><strong>不要讓可愛取代概念：</strong> 圖像可以活潑、有趣，但每個主要圖像都應該有設計理由。</li></ol><ol type="1" id="41cc180d-3821-807d-ac28-c234747518b4" class="numbered-list" start="2" dir="auto"><li><strong>不要讓多彩變成雜亂：</strong> 顏色可以豐富，但每張作品都要有明確的主色與視覺焦點。</li></ol><ol type="1" id="41cc180d-3821-8042-8960-f7408f5633bf" class="numbered-list" start="3" dir="auto"><li><strong>不要只做單張漂亮的海報：</strong> 需要建立能持續延伸、具有辨識度的完整品牌系統。</li></ol><ol type="1" id="41cc180d-3821-8066-9ced-d4eafdb7a16f" class="numbered-list" start="4" dir="auto"><li><strong>保持簡潔與豐富之間的平衡：</strong> 大型主圖像是重點，小細節負責增加趣味，而留白維持畫面秩序。</li></ol><ol type="1" id="41cc180d-3821-801b-9ff7-d62bed38a9a8" class="numbered-list" start="5" dir="auto"><li><strong>建立自己的圖像語言：</strong> 不直接拼湊現成素材，而是透過一致的造型規則創造品牌專屬圖像。</li></ol><p id="41cc180d-3821-8055-b62c-ea8141fca0f3" class="" dir="auto"><strong>目前最重要的工作：先完成 Moodboard 與 6–8 個代表性圖像的造型測試，確立 CITY FREQUENCY 的視覺語言，再進入 Logo、主視覺與完整品牌識別設計。</strong></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

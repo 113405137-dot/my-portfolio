@@ -1,0 +1,816 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>2026 台北設計獎作品分析</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#ai-learning" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 06 · 作業六</span></nav><article id="414c180d-3821-80fe-b993-cc5d25627fe2" class="page sans"><header><h1 class="page-title" dir="auto">2026 台北設計獎作品分析</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><p id="414c180d-3821-80c2-b26b-e552c964e630" class="" dir="auto">
+</p><figure id="414c180d-3821-80a9-bc87-c2602600d5f2" class="image" data-notion-image="389B6222-6E2B-4B8B-AA2A-693A8328226A.png" dir="ltr"><a href="assets/work6/image-01.png"><img style="width:354px" src="assets/work6/image-01.png"/></a></figure><p id="414c180d-3821-80a8-a068-dd23f44dd25d" class="" dir="auto"><a href="https://chatgpt.com/share/6af297b4-ddb0-83ee-b99d-9eb37d3e2cdb">https://chatgpt.com/share/6af297b4-ddb0-83ee-b99d-9eb37d3e2cdb</a></p><h2 id="414c180d-3821-8029-bf3b-f6d57a868647" class="" dir="auto">Image Campaign Deutsches Technikmuseum Berlin</h2><ul id="414c180d-3821-80da-84c0-ee8332ba8ad1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品名稱：</strong> Image Campaign Deutsches Technikmuseum Berlin</li></ul><ul id="414c180d-3821-80c4-920c-f9565c1bc3a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計團隊：</strong> Neue Gestaltung</li></ul><ul id="414c180d-3821-804d-a023-d48db01ef673" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>合作對象：</strong> 德國柏林科技博物館（Deutsches Technikmuseum）</li></ul><ul id="414c180d-3821-8036-bb42-f0c3115057d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>設計類型：</strong> 品牌識別設計、形象廣告、戶外視覺宣傳</li></ul><ul id="414c180d-3821-8090-bd87-da7b5d14ba01" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>宣傳媒介：</strong> 柏林 S-Bahn、U-Bahn 等公共交通空間</li></ul><ul id="414c180d-3821-8083-8e15-c9583fab32e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品來源：</strong> <a href="https://taipeidaward.taipei/Post/182901">2026 台北設計獎官方作品介紹</a></li></ul><hr id="414c180d-3821-8065-aa4f-f675673b0e3a" dir="auto"/><h1 id="414c180d-3821-80ad-a381-dc81a36cd5c7" class="" dir="auto">一、作品背景與設計目的</h1><h3 id="414c180d-3821-8024-93ab-d26e679d4e29" class="" dir="auto">1. 作品背景</h3><p id="414c180d-3821-80cd-b036-c33dd54ee48a" class="" dir="auto">本作品是德國設計團隊 Neue Gestaltung 為柏林德國科技博物館所打造的品牌識別與形象宣傳企劃。</p><p id="414c180d-3821-8049-908f-e05b99e3c375" class="" dir="auto">科技博物館展示的內容涵蓋機械、交通工具、工業設備及科技發展等，容易給大眾較為嚴肅、冰冷或傳統的印象。因此，這次設計不只是單純更新 Logo，而是希望透過全新的企業識別系統（Corporate Identity），重新建立博物館的品牌形象，使其變得更加活潑、親近且具有吸引力。</p><p id="414c180d-3821-80c5-8dbc-f31431e8a9c8" class="" dir="auto">設計團隊將這套視覺識別延伸至柏林城市公共空間，在 95 個 S-Bahn 與 U-Bahn 據點進行形象宣傳，讓博物館的品牌形象融入民眾的日常生活。</p><h3 id="414c180d-3821-8033-93e1-e65e6be64c30" class="" dir="auto">2. 設計目的與廣告定位</h3><p id="414c180d-3821-80fc-9299-f68c15473b23" class="" dir="auto">這系列作品本質上屬於<strong>品牌形象廣告（Image Campaign）</strong>，主要目的並非推銷特定商品或促銷展覽，而是透過視覺溝通建立品牌印象、提升大眾對博物館的認識。</p><p id="414c180d-3821-807b-831f-fdb99005f21b" class="" dir="auto">主要目的：</p><ul id="414c180d-3821-8013-aa58-fdb24759763d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>建立品牌形象：</strong> 打破科技博物館嚴肅、冰冷的既定印象。</li></ul><ul id="414c180d-3821-80bf-807c-e3b3d9f612ce" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>提高品牌知名度：</strong> 利用地鐵及城市鐵路等公共空間接觸更多民眾。</li></ul><ul id="414c180d-3821-8054-847d-ff47bc5ddeb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>建立情感連結：</strong> 透過有趣的視覺表現，讓大眾對科技產生好奇與興趣。</li></ul><hr id="414c180d-3821-80aa-a95d-d6558d59ba10" dir="auto"/><h1 id="414c180d-3821-80d4-ac4a-cb0d09da92b7" class="" dir="auto">二、核心設計理念</h1><h3 id="414c180d-3821-8006-926f-e7de9d2cfcf8" class="" dir="auto">Technology speaks.（讓科技開口說話）</h3><p id="414c180d-3821-8059-b972-d524e8862a90" class="" dir="auto">作品以「讓科技開口說話」為核心概念，將原本沒有生命的機械與交通工具，轉化成彷彿具有個性、能夠與人溝通的角色。</p><p id="414c180d-3821-801d-8293-d57d82eb7419" class="" dir="auto">設計團隊透過以下方式實現這個概念：</p><ol type="1" id="414c180d-3821-8039-a609-fde3f93400dc" class="numbered-list" start="1" dir="auto"><li><strong>圖形擬人化：</strong> 將交通工具簡化成幾何造型，並利用兩個圓形元素營造類似眼睛的視覺效果，讓機械產生角色感。</li></ol><ol type="1" id="414c180d-3821-8050-9ab5-f34d6fd21f23" class="numbered-list" start="2" dir="auto"><li><strong>擬聲詞運用：</strong> 使用 vrrrrm、beep beep 等機械運轉聲音的文字，讓觀眾聯想到交通工具發出的聲音。</li></ol><ol type="1" id="414c180d-3821-8086-aaac-e9e4cc2923f8" class="numbered-list" start="3" dir="auto"><li><strong>活潑的視覺表現：</strong> 透過鮮明色彩、傾斜文字及不規則構圖，打破科技原本較為冰冷、理性的形象。</li></ol><p id="414c180d-3821-8013-8a1a-cac880838626" class="" dir="auto">作品並不是直接介紹博物館的展覽內容，而是利用視覺與聲音的聯想引發觀眾好奇心，讓人主動產生探索的興趣。</p><hr id="414c180d-3821-807f-a032-e0445911bc9a" dir="auto"/><h1 id="414c180d-3821-8011-adaf-dff555d728c0" class="" dir="auto">三、視覺傳達設計分析</h1><h2 id="414c180d-3821-8054-8314-fbbef84b90e7" class="" dir="auto">1. 色彩設計（Color）</h2><h3 id="414c180d-3821-8030-963b-ef54517f3e0a" class="" dir="auto">鮮明明亮的配色</h3><p id="414c180d-3821-8065-9c1d-c48507adc0f4" class="" dir="auto">作品使用橘色、黃色、粉紅色、綠色等明亮且鮮豔的色彩，與一般科技品牌常見的藍色、銀色、黑色等冷色調形成差異。</p><p id="414c180d-3821-804b-996a-f9c2934d4e9a" class="" dir="auto">色彩所傳達的視覺印象：</p><ul id="414c180d-3821-8039-a31b-c3ac29a144a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">明亮色彩：活力、趣味與親近感。</li></ul><ul id="414c180d-3821-8046-a695-d06f75b25f55" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鮮明色塊：提高視覺辨識度，吸引大眾注意。</li></ul><ul id="414c180d-3821-80b8-bd3c-eb2ec0460738" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多樣色彩組合：讓不同交通工具具有各自的視覺個性。</li></ul><p id="414c180d-3821-8049-b026-dc6d0bcd9f95" class="" dir="auto">這種配色方式讓原本容易給人冰冷、精密印象的科技設備，呈現出更活潑、親切的形象。</p><h3 id="414c180d-3821-804e-b766-cb4efac4d8f1" class="" dir="auto">白色背景與黑色文字</h3><p id="414c180d-3821-808c-a06f-d584321dddae" class="" dir="auto">畫面並沒有讓所有區域都充滿色彩，而是保留大量白色空間，搭配黑色文字，形成明確的視覺對比。</p><p id="414c180d-3821-8050-b4db-e1de4a32a94a" class="" dir="auto">其作用包括：</p><ul id="414c180d-3821-8098-8600-f4092727dca3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓鮮豔的主體色塊成為畫面焦點。</li></ul><ul id="414c180d-3821-8078-bdd4-d345e2263ac1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免多種顏色同時出現造成視覺混亂。</li></ul><ul id="414c180d-3821-8092-a554-e97dffa64f78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">提高文字的閱讀性。</li></ul><ul id="414c180d-3821-8015-9829-c8e6eb47c333" class="bulleted-list" dir="auto"><li style="list-style-type:disc">維持簡潔、現代的視覺風格。</li></ul><p id="414c180d-3821-8038-bba9-fb0a5a8a2ffe" class="" dir="auto"><strong>設計啟發：</strong> 色彩不只是裝飾，應該服務於品牌個性與資訊傳達。畫面不一定需要大量顏色，重點是讓顏色出現在最有意義的位置。</p><h2 id="414c180d-3821-80ed-8a3c-d0f72898b28f" class="" dir="auto">2. 圖形設計（Graphic）</h2><h3 id="414c180d-3821-80a7-b625-e0197f8204ff" class="" dir="auto">幾何化與簡化造型</h3><p id="414c180d-3821-80f3-b133-fc5d295a1079" class="" dir="auto">作品將不同交通工具與機械簡化成幾何色塊，捨去複雜的細節，保留足以辨認的輪廓特徵。</p><p id="414c180d-3821-8031-a6e4-db5c4e0699de" class="" dir="auto">這種方式可以稱為幾何化簡化（Geometric Simplification）。</p><p id="414c180d-3821-8051-bbbc-f4e4e5b000bb" class="" dir="auto">其優點：</p><ul id="414c180d-3821-8096-b27a-e7085b6688d3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少不必要的細節，使主體更容易辨識。</li></ul><ul id="414c180d-3821-80d7-ab09-e83094e6b26b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大面積圖形能快速吸引觀眾目光。</li></ul><ul id="414c180d-3821-80e6-98e9-e21ff1098aef" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同形狀可以共用相同的設計語言，方便延伸成系列。</li></ul><h3 id="414c180d-3821-80ee-9492-e645199b174c" class="" dir="auto">圖形擬人化</h3><p id="414c180d-3821-80cd-b8e2-eb160e6f532a" class="" dir="auto">交通工具上的兩個圓形挖空設計，除了具有裝飾效果，也讓人聯想到眼睛，使原本單純的交通工具產生擬人化特徵。</p><p id="414c180d-3821-808c-968e-f7a83b5acff2" class="" dir="auto">搭配旁邊的狀聲詞，彷彿交通工具正在發出聲音、與觀眾對話，讓靜態的圖形產生生命力。</p><p id="414c180d-3821-8069-8ab9-f87655dd2085" class="" dir="auto"><strong>設計啟發：</strong> 不一定要完整描繪物件，可以透過簡化與抽象化，找出最具有辨識度的特徵，讓有限的視覺元素創造更多聯想。</p><h2 id="414c180d-3821-80f0-bf57-d4114ef77834" class="" dir="auto">3. 排版與構圖（Layout）</h2><h3 id="414c180d-3821-8043-8358-dd766e0a41ee" class="" dir="auto">大面積圖形建立視覺主體</h3><p id="414c180d-3821-8077-ba57-ec2892a17f24" class="" dir="auto">每張海報都以大型幾何色塊作為主要視覺焦點。</p><p id="414c180d-3821-809e-ace8-effaf16999da" class="" dir="auto">大面積圖形具有較高的視覺吸引力，即使觀眾在遠距離或短時間觀看，也能快速注意到主要圖像。</p><h3 id="414c180d-3821-80fc-a0ca-c1881f570b07" class="" dir="auto">傾斜文字創造動態感</h3><p id="414c180d-3821-8051-992c-e02783a1b984" class="" dir="auto">狀聲詞以白色矩形底框搭配黑色文字呈現，並透過不同的傾斜角度、位置與排列方式，讓文字看起來像是正在移動、跳動或傳遞聲音。</p><p id="414c180d-3821-8066-8066-c1d2ffbcc491" class="" dir="auto">這種不規則構圖打破一般水平排列的穩定感，使畫面更有節奏與活力。</p><h3 id="414c180d-3821-80fe-9edc-eb747822369e" class="" dir="auto">白色文字框建立一致性</h3><p id="414c180d-3821-8006-a727-ff69f1f5ee1d" class="" dir="auto">白色矩形不只是文字背景，也是一種重要的視覺識別元素。</p><ul id="414c180d-3821-80be-a099-c07cf573fc13" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>資訊辨識：</strong> 黑色文字搭配白色底框，避免受到背景色彩干擾。</li></ul><ul id="414c180d-3821-80a6-91ec-fe0e4c93ab74" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>建立系列感：</strong> 即使文字角度、位置與數量不同，仍能維持相似的視覺語言。</li></ul><h3 id="414c180d-3821-8029-9595-e8c446afc184" class="" dir="auto">視覺層級</h3><p id="414c180d-3821-808d-9878-f59f67a8ecb3" class="" dir="auto">可以將海報的閱讀順序整理為：</p><ol type="1" id="414c180d-3821-8045-a03c-d981e11d8c5b" class="numbered-list" start="1" dir="auto"><li><strong>第一層：主視覺</strong> — 大面積交通工具色塊，吸引觀眾注意。</li></ol><ol type="1" id="414c180d-3821-80d6-ab0a-f1eacee96f6b" class="numbered-list" start="2" dir="auto"><li><strong>第二層：溝通訊息</strong> — 狀聲詞，引發聲音聯想與趣味。</li></ol><ol type="1" id="414c180d-3821-8000-bb42-ed5923a0b32c" class="numbered-list" start="3" dir="auto"><li><strong>第三層：品牌資訊</strong> — 博物館 Logo、名稱及相關資訊。</li></ol><p id="414c180d-3821-8087-accb-eea576fa7e15" class="" dir="auto">這樣的安排符合戶外廣告的觀看情境：先吸引注意力，再引發好奇，最後讓觀眾認識品牌。</p><h2 id="414c180d-3821-80d6-974f-c0b4cede7c23" class="" dir="auto">4. 文字設計（Typography）</h2><h3 id="414c180d-3821-8096-aa35-d0876f05932f" class="" dir="auto">擬聲詞的圖像化</h3><p id="414c180d-3821-8027-9806-fb06bdf5703d" class="" dir="auto">作品使用 vrrrrm、beep beep 等擬聲詞，將原本用來閱讀的文字轉化成視覺元素。</p><p id="414c180d-3821-807f-ac39-c1e9dd90b985" class="" dir="auto">這些文字不只是傳遞資訊，也讓觀眾產生聽覺聯想。</p><p id="414c180d-3821-8024-ad17-f108cf2f762a" class="" dir="auto">文字與圖形之間形成一種視覺上的對話：</p><ul id="414c180d-3821-8016-ae40-ca21c5fbd18c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">幾何色塊代表發出聲音的交通工具。</li></ul><ul id="414c180d-3821-80c4-9992-f92cd7138cd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">擬聲詞代表交通工具所發出的聲音。</li></ul><ul id="414c180d-3821-8061-ad4a-f91f245e2411" class="bulleted-list" dir="auto"><li style="list-style-type:disc">傾斜與錯落的排版讓聲音看起來具有方向與動態。</li></ul><p id="414c180d-3821-8033-82d6-cdaddc556f45" class="" dir="auto">因此，平面的海報也能創造彷彿有聲音、有動作的視覺體驗。</p><hr id="414c180d-3821-801f-84a6-fed76fda7419" dir="auto"/><h1 id="414c180d-3821-80d4-9a28-f354a8711f9c" class="" dir="auto">四、完整視覺識別系統（Visual Identity System）</h1><p id="414c180d-3821-800e-8e14-dac8ccec34ab" class="" dir="auto">這件作品最值得研究的地方，是如何利用有限的視覺元素，建立一套能夠持續延伸的品牌識別系統。</p><h3 id="414c180d-3821-80ec-a06d-ddd2acc3ea55" class="" dir="auto">1. 五大視覺系統元素</h3><table id="414c180d-3821-80cb-bbf3-fb3aabf2a978" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="414c180d-3821-80a3-8b36-c35ab423468b" dir="ltr"><th id="Aqul" class="simple-table-header-color simple-table-header">系統元素</th><th id="ydB:" class="simple-table-header-color simple-table-header">設計特色</th><th id="glgX" class="simple-table-header-color simple-table-header">功能</th></tr></thead><tbody><tr id="414c180d-3821-807b-aae8-f88908a00eb2" dir="ltr"><td id="Aqul" class="">核心識別符號</td><td id="ydB:" class="">機器人形象、圓形眼睛</td><td id="glgX" class="">建立品牌辨識度</td></tr><tr id="414c180d-3821-807c-a2e8-d6ed887a9bad" dir="ltr"><td id="Aqul" class="">圖形語言</td><td id="ydB:" class="">幾何化交通工具、簡化造型</td><td id="glgX" class="">統一圖像風格</td></tr><tr id="414c180d-3821-80e4-ab05-e25bbd43acb3" dir="ltr"><td id="Aqul" class="">色彩語言</td><td id="ydB:" class="">鮮明色塊、明亮配色</td><td id="glgX" class="">傳達活潑的品牌個性</td></tr><tr id="414c180d-3821-8012-a744-c5df561bfb7e" dir="ltr"><td id="Aqul" class="">文字與排版</td><td id="ydB:" class="">白底黑字、傾斜構圖</td><td id="glgX" class="">建立系列排版特色</td></tr><tr id="414c180d-3821-80e6-827a-d95baa6b74c4" dir="ltr"><td id="Aqul" class="">聲音概念</td><td id="ydB:" class="">機械擬聲詞</td><td id="glgX" class="">形成獨特的溝通方式</td></tr></tbody></table><h3 id="414c180d-3821-80be-8184-f80ce95f26d6" class="" dir="auto">2. 固定與變化並存</h3><p id="414c180d-3821-80a7-b296-f3e35c273287" class="" dir="auto">這套視覺系統並不是讓每張海報都長得一模一樣，而是建立共同的設計規則，同時保留足夠的變化空間。</p><table id="414c180d-3821-80e2-9341-f77f92a7f0ad" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="414c180d-3821-806e-ae21-d2bdb9115c6a" dir="ltr"><th id="G;]g" class="simple-table-header-color simple-table-header">固定的設計規則</th><th id="e]LP" class="simple-table-header-color simple-table-header">可以自由變化的元素</th></tr></thead><tbody><tr id="414c180d-3821-80bb-9605-cdfbf1ff900c" dir="ltr"><td id="G;]g" class="">幾何化造型</td><td id="e]LP" class="">交通工具的種類與輪廓</td></tr><tr id="414c180d-3821-80ea-9cd2-e21da391afe8" dir="ltr"><td id="G;]g" class="">圓形眼睛的特徵</td><td id="e]LP" class="">主體大小與位置</td></tr><tr id="414c180d-3821-802d-9791-d0ca847f890d" dir="ltr"><td id="G;]g" class="">鮮明的色彩風格</td><td id="e]LP" class="">不同色彩組合</td></tr><tr id="414c180d-3821-8045-9c0c-e5e6b30806d5" dir="ltr"><td id="G;]g" class="">白色文字框</td><td id="e]LP" class="">狀聲詞內容與數量</td></tr><tr id="414c180d-3821-80d6-b2ce-cc2a677f995f" dir="ltr"><td id="G;]g" class="">傾斜、錯落的排版</td><td id="e]LP" class="">文字角度與排列方式</td></tr></tbody></table><p id="414c180d-3821-80cf-84d5-ee27bdd89501" class="" dir="auto">這是一種「一致性與多樣性並存」的設計方式。</p><p id="414c180d-3821-80a5-a17f-d648cfbae286" class="" dir="auto">如果每張海報完全相同，系列容易缺乏新鮮感；但如果每張都使用不同字體、配色與圖形語言，又難以建立品牌辨識度。</p><p id="414c180d-3821-8075-aa82-c019d71b085d" class="" dir="auto">因此，好的視覺系統應該在固定規則與自由變化之間取得平衡。</p><hr id="414c180d-3821-8084-8ac4-ea828ded8bdb" dir="auto"/><h1 id="414c180d-3821-8022-9a61-cc1504b4ab7a" class="" dir="auto">五、從作品中可以學習的設計方法</h1><h2 id="414c180d-3821-801c-b9e8-fe4f69e55236" class="" dir="auto">1. 先建立概念，再決定視覺元素</h2><p id="414c180d-3821-8036-9201-cfe51bc2a145" class="" dir="auto">這件作品不是先決定使用什麼顏色、字體或圖形，而是先確立「Technology speaks」的核心概念，再發展出相對應的視覺語言。</p><p id="414c180d-3821-804f-991d-e3e9609f3a1b" class="" dir="auto">例如：</p><ul id="414c180d-3821-800b-83c3-ea5c08122cce" class="bulleted-list" dir="auto"><li style="list-style-type:disc">機械會說話 → 使用擬聲詞。</li></ul><ul id="414c180d-3821-8024-88c4-e954463f8227" class="bulleted-list" dir="auto"><li style="list-style-type:disc">機械有生命 → 將圖形擬人化。</li></ul><ul id="414c180d-3821-80d9-8ff8-e2ec7f21ab4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">機械很有趣 → 使用鮮明色彩與活潑構圖。</li></ul><p id="414c180d-3821-80cf-bb37-e7cd2738bfe4" class="" dir="auto"><strong>學習方法：</strong> 在開始設計前，先用一句話定義作品想傳達的概念，再思考哪些視覺元素能夠支持這個概念。</p><h2 id="414c180d-3821-80ac-a570-eaa746408201" class="" dir="auto">2. 善用簡化與抽象化</h2><p id="414c180d-3821-8061-bf67-e445f32610ba" class="" dir="auto">不一定要完整描繪物件，而是找出最有辨識度的特徵，透過幾何圖形重新組合。</p><p id="414c180d-3821-80b4-9004-fe19e8178bbd" class="" dir="auto">實際應用：</p><ul id="414c180d-3821-8037-af4f-d7e45b3d6d41" class="bulleted-list" dir="auto"><li style="list-style-type:disc">將物件拆解成圓形、方形、三角形等基本幾何。</li></ul><ul id="414c180d-3821-80b9-a331-ea6f20dcff3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">找出物件最具代表性的特徵。</li></ul><ul id="414c180d-3821-8017-8bee-fa4226e3c717" class="bulleted-list" dir="auto"><li style="list-style-type:disc">刪除不必要的細節。</li></ul><ul id="414c180d-3821-803e-b903-f20b9f0e239b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">嘗試不同的排列與組合方式。</li></ul><p id="414c180d-3821-80f3-a38a-cd617280f558" class="" dir="auto">適合應用於 Logo、海報主視覺及圖像符號設計。</p><h2 id="414c180d-3821-80a1-a47b-d3b9ff08ad16" class="" dir="auto">3. 不要害怕不對稱與不規則排版</h2><p id="414c180d-3821-80aa-9a5a-df5fc956e7f3" class="" dir="auto">文字不一定要全部水平排列，圖像也不一定要完全置中。</p><p id="414c180d-3821-806b-8724-d73c387a6976" class="" dir="auto">可以嘗試：</p><ul id="414c180d-3821-80d5-9d1a-f634fe460bff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">旋轉文字，創造動態感。</li></ul><ul id="414c180d-3821-80d3-a88c-c7ec6898d462" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用大小差異建立視覺重心。</li></ul><ul id="414c180d-3821-807d-9f58-fb802fac84bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓部分元素重疊或超出視覺區域。</li></ul><ul id="414c180d-3821-8022-99b4-c9a7a96202db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">利用重複排列創造節奏。</li></ul><ul id="414c180d-3821-8053-8faa-f2ed3f528188" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留空白，避免所有區域都被填滿。</li></ul><p id="414c180d-3821-80f2-b9dd-e7814c9a6a65" class="" dir="auto">但不規則不等於沒有規則，仍然需要考慮視覺平衡、閱讀順序與留白。</p><h2 id="414c180d-3821-801e-8c74-dc8e71983261" class="" dir="auto">4. 建立可以延伸的設計規則</h2><p id="414c180d-3821-80cc-85a0-f6693da44d2d" class="" dir="auto">設計不應該只考慮單張作品，而是思考未來如何應用在不同媒介。</p><p id="414c180d-3821-8000-8bc0-d6fbbed7437f" class="" dir="auto">例如音樂祭的視覺識別，可能需要延伸至：</p><ul id="414c180d-3821-806f-a611-fe9b45a65051" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群宣傳圖</li></ul><ul id="414c180d-3821-801b-8199-e5830f274527" class="bulleted-list" dir="auto"><li style="list-style-type:disc">演出者介紹</li></ul><ul id="414c180d-3821-8038-b1c7-d36c14c628c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動時程表</li></ul><ul id="414c180d-3821-80e3-98a8-f3d25cfe5ad1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">識別證</li></ul><ul id="414c180d-3821-801e-8978-cc69b84d36fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">周邊商品</li></ul><ul id="414c180d-3821-801a-b960-f44f2e5f70eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現場指標</li></ul><p id="414c180d-3821-8098-8426-d663fc106d24" class="" dir="auto">因此，在設計初期就應該建立色彩、字體、圖形與排版規則，確保不同媒介仍具有一致性。</p><hr id="414c180d-3821-80c5-9832-ef13af55939e" dir="auto"/><h1 id="414c180d-3821-8092-aa15-c25c5a03a70b" class="" dir="auto">六、延伸設計練習</h1><p id="414c180d-3821-80fb-afdf-cefbe2de38a0" class="" dir="auto">如果要將這件作品的設計思維轉化成自己的練習，可以嘗試建立一套小型視覺系統。</p><h3 id="414c180d-3821-8032-bd5a-e96fa355a880" class="" dir="auto">練習步驟</h3><ol type="1" id="414c180d-3821-8099-a7c9-e0f4a79851c8" class="numbered-list" start="1" dir="auto"><li>選擇一個主題，例如音樂、電影、交通或日常物件。</li></ol><ol type="1" id="414c180d-3821-80a7-9804-e765b37acab0" class="numbered-list" start="2" dir="auto"><li>將主題中的物件簡化成幾何圖形。</li></ol><ol type="1" id="414c180d-3821-80e4-80c9-f078e95db96d" class="numbered-list" start="3" dir="auto"><li>設定一套 3～5 色的色彩規範。</li></ol><ol type="1" id="414c180d-3821-802f-9430-ecd49537c81a" class="numbered-list" start="4" dir="auto"><li>設定文字框、字體與排版規則。</li></ol><ol type="1" id="414c180d-3821-80a2-9b89-d2de8eb80ac4" class="numbered-list" start="5" dir="auto"><li>使用同一套規則設計三張不同內容的海報。</li></ol><ol type="1" id="414c180d-3821-8089-84cd-d6b175d77363" class="numbered-list" start="6" dir="auto"><li>比較三張作品是否各有特色，同時具有系列感。</li></ol><h3 id="414c180d-3821-8008-9bb0-d57e7cd054b5" class="" dir="auto">練習目的</h3><p id="414c180d-3821-80b5-bba8-d15a015b017e" class="" dir="auto">透過實際操作，理解「單張平面設計」與「完整視覺系統」之間的差異，並練習如何在一致性與多樣性之間取得平衡。</p><p id="414c180d-3821-802f-bc13-d91e3c0e2780" class="" dir="auto">
+</p><hr id="414c180d-3821-80b1-8d79-d3ba9f4560d5" dir="auto"/><h1 id="414c180d-3821-8052-862c-e34d678d6955" class="" dir="auto">七、個人觀察與討論心得</h1><p id="414c180d-3821-80b1-aa5e-c02777796cb0" class="" dir="auto">我認為這件作品最有趣的地方，是它運用了非常簡單的視覺元素，卻創造出鮮明且具有辨識度的品牌形象。</p><p id="414c180d-3821-804b-bcfb-c3a0b9ea4829" class="" dir="auto">作品以簡單的色塊代表不同的交通工具，搭配明亮鮮豔的配色，以及簡約的白底黑字，讓整體視覺呈現簡潔卻活潑的感覺。不同色塊與文字以傾斜的角度放置，也讓畫面增加了動態感與趣味性。</p><p id="414c180d-3821-804f-8fb4-f27394b9ca0e" class="" dir="auto">其中，交通工具上挖空的兩個圓圈讓人聯想到眼睛，使原本單純的機械造型產生擬人化的感覺。再搭配狀聲詞文字，彷彿交通工具正在發出聲音、與觀眾對話，讓靜態的平面設計產生了聲音與動作的聯想。</p><p id="414c180d-3821-804f-b507-e004435645fa" class="" dir="auto">從視覺傳達的角度來看，我認為這件作品最值得學習的地方，是它並沒有使用複雜的插畫、豐富的材質或大量裝飾，而是將設計集中在幾個簡單的元素：幾何圖形、鮮明色彩、擬聲詞與傾斜的文字框。</p><p id="414c180d-3821-8095-aa3d-f0f079f00e00" class="" dir="auto">這些元素並不是各自獨立存在，而是共同服務於「讓科技開口說話」的核心概念。</p><p id="414c180d-3821-806b-8188-ece99bf5b7e6" class="" dir="auto">此外，我也很喜歡它在品牌一致性與畫面變化之間取得的平衡。每張海報都有不同的交通工具、色彩與文字排列，但仍然能透過共同的視覺語言被辨認為同一個系列。</p><p id="414c180d-3821-8043-921b-d37b3b952ba3" class="" dir="auto">這讓我了解到，好的視覺系統並不是限制設計師只能使用特定元素，而是建立一套能夠讓設計自由變化，卻不失去品牌辨識度的規則。</p><p id="414c180d-3821-80c0-92eb-ebd4cf8469c6" class="" dir="auto"><strong>我認為這也是平面設計中很重要的能力：不只是設計出一張好看的作品，而是思考如何透過一套有邏輯的視覺語言，持續且一致地傳達同一個概念。</strong></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,817 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>設計與攝影作品集封面｜設計修改紀錄</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#ai-learning" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 05 · 作業五</span></nav><article id="40dc180d-3821-80cf-9771-df7d4b2974f5" class="page sans"><header><h1 class="page-title" dir="auto">設計與攝影作品集封面｜設計修改紀錄</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="40dc180d-3821-80cc-9c3b-ff86531629c2" dir="auto"/><p id="40dc180d-3821-80d1-b707-c8e243a583d4" class="" dir="auto"><a href="https://chatgpt.com/share/6ae953dc-34b4-83ec-9552-6022094a10c6">https://chatgpt.com/share/6ae953dc-34b4-83ec-9552-6022094a10c6</a></p><p id="40dc180d-3821-809b-8417-f7fb70526e57" class="" dir="auto"><a href="https://canva.link/jo6sfk8qs6gcl9b">https://canva.link/jo6sfk8qs6gcl9b</a></p><p id="40dc180d-3821-80c8-a810-d23236179097" class="" dir="auto">
+</p><p id="40dc180d-3821-804d-ace1-f441a111ffe0" class="" dir="auto">範本：</p><figure id="40dc180d-3821-80f9-90b4-ddb12e5cfd45" class="image" data-notion-image="portfolio.png" dir="ltr"><a href="assets/work5/image-01.png"><img src="assets/work5/image-01.png"/></a></figure><p id="40dc180d-3821-808d-adb2-da0b7fed94ac" class="" dir="auto">
+</p><p id="40dc180d-3821-8057-9415-c827cc41b2fc" class="" dir="auto">修改1：</p><figure id="40dc180d-3821-8003-b0fb-c6654ee1718b" class="image" data-notion-image="portfolio1.png" dir="ltr"><a href="assets/work5/image-02.png"><img src="assets/work5/image-02.png"/></a></figure><p id="40dc180d-3821-8032-b04a-fb9c23df6663" class="" dir="auto">修改2：</p><figure id="40dc180d-3821-80b7-8cd0-f863145e7d84" class="image" data-notion-image="portfolio2.png" dir="ltr"><a href="assets/work5/image-03.png"><img src="assets/work5/image-03.png"/></a></figure><p id="40dc180d-3821-80fc-afdf-f667c1649e88" class="" dir="auto">
+</p><h2 id="40dc180d-3821-806d-8179-fd985a06e4ac" class="" dir="auto">一、原始設計方向</h2><p id="40dc180d-3821-8093-a715-e29bd96ace9f" class="" dir="auto">以 <code>portfolio</code> 作為主要視覺，結合設計（Graphic Design）與攝影（Photography）兩種作品類型。</p><h3 id="40dc180d-3821-8065-83f5-ddc0d3bdddf7" class="" dir="auto">設計特色</h3><ul id="40dc180d-3821-80d3-81b8-c3b3fd4495d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">超大型黑色粗體英文字作為主視覺。</li></ul><ul id="40dc180d-3821-80dc-8f61-f6a5098b79b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">白色方格網背景。</li></ul><ul id="40dc180d-3821-80aa-8218-d190919bc5db" class="bulleted-list" dir="auto"><li style="list-style-type:disc">黃色圓角標籤搭配黑色描邊。</li></ul><ul id="40dc180d-3821-8034-afcb-ef0c1f161cd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星星、幾何圖形等裝飾元素。</li></ul><ul id="40dc180d-3821-8005-9fa2-c926ce695372" class="bulleted-list" dir="auto"><li style="list-style-type:disc">整體帶有 Y2K、復古數位風格及活潑的視覺氛圍。</li></ul><h2 id="40dc180d-3821-80f6-9e2f-e88d50a8fcd5" class="" dir="auto">二、第一版修改建議</h2><h3 id="40dc180d-3821-8039-9997-f6bac511cecb" class="" dir="auto">1. 視覺層次</h3><ul id="40dc180d-3821-80d1-ba86-f220ec6475c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>portfolio</code> 保持最大字級，作為主要視覺焦點。</li></ul><ul id="40dc180d-3821-805e-918d-ffea4c7f4a26" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>design &amp;</code> 靠近主標題，建立文字之間的關聯。</li></ul><ul id="40dc180d-3821-80b9-ae4b-f927ae9f5649" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>photography</code> 放置於主標題右下方，形成視覺呼應。</li></ul><h3 id="40dc180d-3821-804d-80c0-c1a4802b2429" class="" dir="auto">2. 黃色標籤</h3><ul id="40dc180d-3821-800d-9831-c59d6ce91e3c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">適度縮小中文字，避免搶走主標題的注意力。</li></ul><ul id="40dc180d-3821-8013-bb5b-ddf90683262e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留粗體字，但可以稍微增加字距。</li></ul><ul id="40dc180d-3821-80b1-b218-e14ab66df239" class="bulleted-list" dir="auto"><li style="list-style-type:disc">減少標籤的傾斜角度，使版面更俐落。</li></ul><h3 id="40dc180d-3821-8024-bef6-d0f35e6082ed" class="" dir="auto">3. 裝飾元素</h3><ul id="40dc180d-3821-8003-967c-e604cc0c9dfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">統一星星的描邊方式。</li></ul><ul id="40dc180d-3821-809d-b9ef-fb52fdf3f661" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留兩至三個主要裝飾元素。</li></ul><ul id="40dc180d-3821-803e-b05f-f77edee673b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可搭配小型十字、閃光符號或圓點。</li></ul><ul id="40dc180d-3821-80fe-a845-eae7c428cbb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免裝飾過多，影響主標題辨識度。</li></ul><h3 id="40dc180d-3821-806a-9e63-cf49abd66781" class="" dir="auto">4. 背景</h3><ul id="40dc180d-3821-803a-a931-fc5faa61cea7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留方格網格的設計特色。</li></ul><ul id="40dc180d-3821-80d0-9f36-d4eb31494faf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">降低網格線的對比與存在感。</li></ul><ul id="40dc180d-3821-8092-8550-f22e5b0b40c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">讓視覺重點集中在中央文字。</li></ul><hr id="40dc180d-3821-80d2-8120-e21962b741c3" dir="auto"/><h2 id="40dc180d-3821-803f-b336-fe4dfd74ae1e" class="" dir="auto">三、配色方案比較</h2><h3 id="40dc180d-3821-80ce-9fc2-df6dc9fe739d" class="" dir="auto">方案 A：奶油黃 × 薰衣草紫（最推薦）</h3><table id="40dc180d-3821-80cd-8fcc-fadea7531746" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40dc180d-3821-80c0-80d3-ebfe82615e4d" dir="ltr"><th id="FsIj" class="simple-table-header-color simple-table-header">用途</th><th id="Jnai" class="simple-table-header-color simple-table-header">色碼</th><th id="vu|&gt;" class="simple-table-header-color simple-table-header">顏色</th></tr></thead><tbody><tr id="40dc180d-3821-8025-add8-ca4af6997515" dir="ltr"><td id="FsIj" class="">背景</td><td id="Jnai" class=""><code>#F8F5EB</code></td><td id="vu|&gt;" class="">奶油白</td></tr><tr id="40dc180d-3821-80e3-9a61-de445b5afc54" dir="ltr"><td id="FsIj" class="">標籤</td><td id="Jnai" class=""><code>#F4E98D</code></td><td id="vu|&gt;" class="">柔和淡黃</td></tr><tr id="40dc180d-3821-803c-9f3e-da497e750ad3" dir="ltr"><td id="FsIj" class="">星星</td><td id="Jnai" class=""><code>#CDA9E8</code></td><td id="vu|&gt;" class="">薰衣草紫</td></tr><tr id="40dc180d-3821-800a-8861-ec5ed3ecf1a1" dir="ltr"><td id="FsIj" class="">文字</td><td id="Jnai" class=""><code>#242020</code></td><td id="vu|&gt;" class="">深黑色</td></tr><tr id="40dc180d-3821-8092-8a70-fb41058470af" dir="ltr"><td id="FsIj" class="">輔助色</td><td id="Jnai" class=""><code>#E8DDF0</code></td><td id="vu|&gt;" class="">淡紫灰</td></tr></tbody></table><p id="40dc180d-3821-809b-bdca-ff7495c35f4b" class="" dir="auto">風格：復古、活潑、Y2K、柔和。</p><h3 id="40dc180d-3821-8010-96c4-c389d251a74f" class="" dir="auto">方案 B：天空藍 × 奶油黃</h3><table id="40dc180d-3821-80d3-9a83-ccbd12f1090e" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40dc180d-3821-8088-91d7-d89a323bca19" dir="ltr"><th id="@&gt;oz" class="simple-table-header-color simple-table-header">用途</th><th id="ok[U" class="simple-table-header-color simple-table-header">色碼</th></tr></thead><tbody><tr id="40dc180d-3821-80f7-ad92-e6c8e8fed595" dir="ltr"><td id="@&gt;oz" class="">背景</td><td id="ok[U" class=""><code>#F7F8F5</code></td></tr><tr id="40dc180d-3821-807d-a6b2-c2fabd27178a" dir="ltr"><td id="@&gt;oz" class="">藍色裝飾</td><td id="ok[U" class=""><code>#A9CBE8</code></td></tr><tr id="40dc180d-3821-8073-ba2b-fe1a0fba3675" dir="ltr"><td id="@&gt;oz" class="">標籤</td><td id="ok[U" class=""><code>#F5E99B</code></td></tr><tr id="40dc180d-3821-80c0-9247-eac39b6d2b8f" dir="ltr"><td id="@&gt;oz" class="">文字</td><td id="ok[U" class=""><code>#242424</code></td></tr><tr id="40dc180d-3821-80cd-a4d8-f003d68210d1" dir="ltr"><td id="@&gt;oz" class="">輔助色</td><td id="ok[U" class=""><code>#DCEAF5</code></td></tr></tbody></table><p id="40dc180d-3821-80da-ad1a-c90441e0e9cf" class="" dir="auto">風格：清新、簡約、現代。</p><h3 id="40dc180d-3821-80a2-83a8-e20abb81321b" class="" dir="auto">方案 C：復古粉 × 酒紅色</h3><table id="40dc180d-3821-80c8-a458-e1beb5d32149" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40dc180d-3821-809d-b9f8-f16043d7f0b2" dir="ltr"><th id="oC;m" class="simple-table-header-color simple-table-header">用途</th><th id="eDcH" class="simple-table-header-color simple-table-header">色碼</th></tr></thead><tbody><tr id="40dc180d-3821-8018-8202-e4ace97e2167" dir="ltr"><td id="oC;m" class="">背景</td><td id="eDcH" class=""><code>#F7EFEA</code></td></tr><tr id="40dc180d-3821-805e-9322-e037e21d178d" dir="ltr"><td id="oC;m" class="">粉色裝飾</td><td id="eDcH" class=""><code>#E8BFC3</code></td></tr><tr id="40dc180d-3821-80ab-868d-e727cb5fd0c0" dir="ltr"><td id="oC;m" class="">酒紅色</td><td id="eDcH" class=""><code>#8E4555</code></td></tr><tr id="40dc180d-3821-808d-96e6-e469306bf5c0" dir="ltr"><td id="oC;m" class="">文字</td><td id="eDcH" class=""><code>#282222</code></td></tr><tr id="40dc180d-3821-803d-b37b-cece0535962b" dir="ltr"><td id="oC;m" class="">輔助色</td><td id="eDcH" class=""><code>#EBD9CE</code></td></tr></tbody></table><p id="40dc180d-3821-803c-a98b-c9f8807becf5" class="" dir="auto">風格：復古、時髦、Editorial Design。</p><h3 id="40dc180d-3821-80a3-9b7d-ce9b1eca0526" class="" dir="auto">方案 D：薄荷綠 × 螢光黃</h3><table id="40dc180d-3821-8092-b307-f4d1e86b32f0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40dc180d-3821-80de-8c44-e025c7c56d24" dir="ltr"><th id=";}VJ" class="simple-table-header-color simple-table-header">用途</th><th id="|]:\" class="simple-table-header-color simple-table-header">色碼</th></tr></thead><tbody><tr id="40dc180d-3821-8005-9df4-db5bfba25f71" dir="ltr"><td id=";}VJ" class="">背景</td><td id="|]:\" class=""><code>#F4F5ED</code></td></tr><tr id="40dc180d-3821-80a8-b8f9-f013877ded2d" dir="ltr"><td id=";}VJ" class="">薄荷綠</td><td id="|]:\" class=""><code>#A9C8B4</code></td></tr><tr id="40dc180d-3821-80c2-ab5f-f156b27cc973" dir="ltr"><td id=";}VJ" class="">標籤</td><td id="|]:\" class=""><code>#E9F078</code></td></tr><tr id="40dc180d-3821-80d2-a938-c72a6c14acb0" dir="ltr"><td id=";}VJ" class="">文字</td><td id="|]:\" class=""><code>#20231F</code></td></tr><tr id="40dc180d-3821-8079-8b69-cfbfc707c866" dir="ltr"><td id=";}VJ" class="">輔助色</td><td id="|]:\" class=""><code>#DCE5D9</code></td></tr></tbody></table><p id="40dc180d-3821-808c-8f72-fc5df1750be1" class="" dir="auto">風格：現代、活潑、實驗性。</p><hr id="40dc180d-3821-8043-87e1-ef40e2ff36de" dir="auto"/><h2 id="40dc180d-3821-801b-a5ce-d3db84f66f87" class="" dir="auto">四、第二版修改成果與評估</h2><p id="40dc180d-3821-806c-bf22-c2b8b8cb49f5" class="" dir="auto">第二版相較第一版，已經改善了以下部分：</p><ol type="1" id="40dc180d-3821-8041-a2d8-c3fb7c7b0d43" class="numbered-list" start="1" dir="auto"><li><strong>星星配置更有層次</strong><ul id="40dc180d-3821-8018-b667-fffdb9c5e523" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左上大星星、左側小星星、右側大星星、右下小星星。</li></ul><ul id="40dc180d-3821-804b-b4c6-ef00f12df1a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">形成對角線的視覺動線。</li></ul></li></ol><ol type="1" id="40dc180d-3821-801e-a2d6-fd3012ddac85" class="numbered-list" start="2" dir="auto"><li><strong>文字配置更完整</strong><ul id="40dc180d-3821-80bd-bc44-d36cfb17530f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>design &amp;</code> 靠近主標題。</li></ul><ul id="40dc180d-3821-8090-813c-eff56588b7ef" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>photography</code> 放在右下方。</li></ul><ul id="40dc180d-3821-80af-877a-c795fb45e7da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">三個文字元素形成較完整的視覺群組。</li></ul></li></ol><ol type="1" id="40dc180d-3821-8014-9f73-f65ed229af22" class="numbered-list" start="3" dir="auto"><li><strong>黃色標籤比例更協調</strong><ul id="40dc180d-3821-800e-9481-de9d4b660b33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">標籤縮小後更精簡。</li></ul><ul id="40dc180d-3821-80d0-9fc2-e246f6bb27b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不再過度搶走主標題的注意力。</li></ul></li></ol><p id="40dc180d-3821-80a8-95b0-fac42f0f1539" class="" dir="auto">整體評價：8.5/10。</p><p id="40dc180d-3821-8094-89f7-dd55de709a2e" class="" dir="auto">目前已具備完整的作品集封面視覺，不需要重新排版，適合進行最後的細節調整。</p><hr id="40dc180d-3821-80e1-87a3-fbdc9c13e60b" dir="auto"/><h2 id="40dc180d-3821-8052-a029-f87e44584486" class="" dir="auto">五、目前版本的最終修改建議</h2><h3 id="40dc180d-3821-8067-8484-c454f89273f4" class="" dir="auto">1. 左上角大星星</h3><ul id="40dc180d-3821-8074-a74b-fab42ed5afb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">目前與 <code>design &amp;</code> 有些重疊。</li></ul><ul id="40dc180d-3821-8081-8b11-d62dead34486" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建議往左下移，或往左移約 10～15 px。</li></ul><ul id="40dc180d-3821-80b5-91bc-fea397cf691c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免影響文字閱讀。</li></ul><h3 id="40dc180d-3821-80f5-b9f8-d54f1efc5903" class="" dir="auto">2. 右側紫色大星星</h3><ul id="40dc180d-3821-80f3-9d91-f734b7e72e63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">目前面積較大，容易搶走主標題的注意力。</li></ul><ul id="40dc180d-3821-80bc-84ee-f99c5d9c3642" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建議縮小約 10～15%。</li></ul><ul id="40dc180d-3821-80b1-b7a1-ed97b36185ff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">稍微往右下移。</li></ul><ul id="40dc180d-3821-80f2-b1b9-c2bf8f95e1af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留紫色作為主要裝飾色。</li></ul><h3 id="40dc180d-3821-8060-a9cd-d5d0d4678edb" class="" dir="auto">3. Photography</h3><ul id="40dc180d-3821-8048-9572-ef26e9188616" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與黃色標籤距離稍近。</li></ul><ul id="40dc180d-3821-80dc-afd5-e67709f7fc01" class="bulleted-list" dir="auto"><li style="list-style-type:disc">建議往下移約 10～15 px。</li></ul><ul id="40dc180d-3821-805f-bf9e-e5aae1e0b557" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以稍微往右移，增加兩個元素之間的空間。</li></ul><h3 id="40dc180d-3821-80aa-91b0-e11fdf4ea673" class="" dir="auto">4. 左右裝飾平衡</h3><ul id="40dc180d-3821-8078-99c8-f693ed285cf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">左側兩顆星星、右側兩顆星星的配置可以保留。</li></ul><ul id="40dc180d-3821-808c-93f9-f3d5e66c5169" class="bulleted-list" dir="auto"><li style="list-style-type:disc">目前右側裝飾的視覺重量較大。</li></ul><ul id="40dc180d-3821-809c-b8a7-fd3636f7b3d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">縮小右側大星星即可改善，不需要額外增加裝飾。</li></ul><hr id="40dc180d-3821-80db-adcf-db7f29623f03" dir="auto"/><h2 id="40dc180d-3821-8080-b94c-f5d04e1af127" class="" dir="auto">六、最終推薦配色</h2><p id="40dc180d-3821-80b2-a2c1-cec8421982fe" class="" dir="auto">建議採用奶油黃 × 薰衣草紫，保留目前的黃色與紫色特色，讓整體更柔和。</p><table id="40dc180d-3821-8046-bc7f-df44660f1cf3" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40dc180d-3821-802a-856e-d79411954238" dir="ltr"><th id="??wI" class="simple-table-header-color simple-table-header">用途</th><th id="mH`I" class="simple-table-header-color simple-table-header">色碼</th><th id="Jvoc" class="simple-table-header-color simple-table-header">顏色</th></tr></thead><tbody><tr id="40dc180d-3821-801e-8bc2-f151c1b057f1" dir="ltr"><td id="??wI" class="">背景</td><td id="mH`I" class=""><code>#F7F6F1</code></td><td id="Jvoc" class="">奶油白</td></tr><tr id="40dc180d-3821-80f0-92a4-cd9f8703d17f" dir="ltr"><td id="??wI" class="">主標籤</td><td id="mH`I" class=""><code>#FFF5A8</code></td><td id="Jvoc" class="">柔和淡黃</td></tr><tr id="40dc180d-3821-808b-a37e-c1c7bd745229" dir="ltr"><td id="??wI" class="">星星</td><td id="mH`I" class=""><code>#D9B1E8</code></td><td id="Jvoc" class="">薰衣草紫</td></tr><tr id="40dc180d-3821-80a7-9943-f1a0ee4f74f7" dir="ltr"><td id="??wI" class="">文字</td><td id="mH`I" class=""><code>#252323</code></td><td id="Jvoc" class="">柔黑色</td></tr><tr id="40dc180d-3821-804c-8b4d-e3b7176ae80d" dir="ltr"><td id="??wI" class="">網格</td><td id="mH`I" class=""><code>#EAE7E0</code></td><td id="Jvoc" class="">淺灰米色</td></tr><tr id="40dc180d-3821-803f-a5ac-d8934172fcc0" dir="ltr"><td id="??wI" class="">輔助裝飾</td><td id="mH`I" class=""><code>#F8E9A5</code></td><td id="Jvoc" class="">淡奶油黃</td></tr></tbody></table><hr id="40dc180d-3821-800a-aa15-d5301d96a0f8" dir="auto"/><h2 id="40dc180d-3821-8055-ac0f-f5e67e58bb09" class="" dir="auto">七、最終定稿檢查清單</h2><ul id="40dc180d-3821-8045-ba98-d027ccac5e7e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-80bc-856a-c9e96d0470ef" class="" dir="auto"><code>portfolio</code> 維持最大字級，作為主要視覺焦點。</p></li></ul><ul id="40dc180d-3821-807d-b0ca-d5ee3c00832d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-8017-984d-f39295e0b6eb" class="" dir="auto"><code>design &amp;</code> 與左上星星保持適當距離。</p></li></ul><ul id="40dc180d-3821-8034-89ec-d26ab493b52e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-801c-b2c0-c690be4effa4" class="" dir="auto">右側紫色大星星縮小 10～15%。</p></li></ul><ul id="40dc180d-3821-8078-b8df-dc096189668e" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-8005-93f1-ed8d5d0d6049" class="" dir="auto"><code>photography</code> 往下移 10～15 px。</p></li></ul><ul id="40dc180d-3821-806d-bf77-cda942bf5ae9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-8023-851d-d62f9d7ec846" class="" dir="auto">黃色標籤維持適當比例。</p></li></ul><ul id="40dc180d-3821-8050-82aa-d8003fd00001" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-8007-9fcd-f607303574f8" class="" dir="auto">背景調整為淡奶油白。</p></li></ul><ul id="40dc180d-3821-80bf-9ab9-fbe3fe855181" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-80ab-aa1d-cd9ecb2e061b" class="" dir="auto">網格線降低對比。</p></li></ul><ul id="40dc180d-3821-80c5-aa38-cdc96db54f15" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-80fe-ad02-e636f7342b93" class="" dir="auto">星星描邊與裝飾風格統一。</p></li></ul><ul id="40dc180d-3821-80b4-889e-e50ed102899c" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><p id="40dc180d-3821-801c-b9e1-da7f267196a1" class="" dir="auto">整體保留足夠留白。</p></li></ul><h2 id="40dc180d-3821-80ce-ad26-e15ddf925726" class="" dir="auto">八、整體設計方向與延伸建議</h2><p id="40dc180d-3821-805e-8c18-d10a270a0b4b" class="" dir="auto">目前作品集的核心風格為：</p><p id="40dc180d-3821-80f0-9e11-d5bda93fa962" class="" dir="auto"><strong>復古數位感 × 活潑排版 × 大字體設計 × 幾何裝飾</strong></p><p id="40dc180d-3821-80cb-bdef-cdc2b15a825c" class="" dir="auto">建議保留目前的個性化設計，不必為了追求成熟感而刪除星星、黃色標籤等特色。</p><p id="40dc180d-3821-80b2-94fe-e07576b5d257" class="" dir="auto">後續可以將封面的視覺語言延伸至內頁：</p><ul id="40dc180d-3821-8074-bc8f-fd73e7a0edfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">章節標題：延續粗體英文字。</li></ul><ul id="40dc180d-3821-804a-9795-e96b72400e46" class="bulleted-list" dir="auto"><li style="list-style-type:disc">頁碼：加入小型星星或幾何符號。</li></ul><ul id="40dc180d-3821-80c4-ada1-cf50b7f37276" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品分類：使用黃色、紫色標籤。</li></ul><ul id="40dc180d-3821-802c-96b1-d75ca3a21825" class="bulleted-list" dir="auto"><li style="list-style-type:disc">頁面裝飾：延續方格網格背景。</li></ul><ul id="40dc180d-3821-80d6-9a11-c9e33ee8cb85" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作品資訊：統一字體、字級及排版邏輯。</li></ul><p id="40dc180d-3821-8080-800a-f6ff97521f8d" class="" dir="auto">建議維持以下視覺比例：</p><ul id="40dc180d-3821-8073-a90e-fcf784fae3fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">70% 大字體與版面設計</li></ul><ul id="40dc180d-3821-8075-a05c-f4e017bf81e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">20% 配色與幾何元素</li></ul><ul id="40dc180d-3821-80fc-a3bb-db97a4f521d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">10% 小型裝飾</li></ul><p id="40dc180d-3821-8061-9505-f3d1b93bb295" class="" dir="auto"><strong>最終目標：讓封面與內頁具有一致的視覺識別性，使整份設計與攝影作品集看起來更完整、更有個人風格。</strong></p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

@@ -1,0 +1,815 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>BLOOMING DAYS｜2027 花卉主題月曆</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#calendar" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 09 · 桌曆</span></nav><article id="436c180d-3821-8068-ad0e-f9a036321e70" class="page sans"><header><h1 class="page-title" dir="auto">BLOOMING DAYS｜2027 花卉主題月曆</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><ul id="436c180d-3821-809f-9848-dbb0c6b5ce8e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">與AI討論主題與設計方向：<a href="https://chatgpt.com/share/6b1fbf87-cbb0-83e8-90ad-27d58c7ab642">https://chatgpt.com/share/6b1fbf87-cbb0-83e8-90ad-27d58c7ab642</a></li></ul><ul id="436c180d-3821-8057-bf79-da140da4abda" class="bulleted-list" dir="auto"><li style="list-style-type:disc">實際生圖：<a href="https://chatgpt.com/share/6b1fbfa6-acfc-83e8-9bc6-46cdc0981524">https://chatgpt.com/share/6b1fbfa6-acfc-83e8-9bc6-46cdc0981524</a></li></ul><figure id="436c180d-3821-80f5-bee9-ff52ef9cbef6" class="image" style="text-align:left" data-notion-image="%E7%BE%85%E6%83%A0%E9%A6%A8_113405137_cal00.png" dir="ltr"><a href="assets/work9/image-01.png"><img style="width:288px" src="assets/work9/image-01.png"/></a></figure><hr id="436c180d-3821-80d1-9140-df559c7138da" dir="auto"/><h2 id="436c180d-3821-80c0-b48f-ec1056d6fe02" class="" dir="auto">1. 專案基本資訊</h2><ul id="436c180d-3821-80b3-b4c3-f9a76ee0ff18" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>專案名稱：</strong> BLOOMING DAYS</li></ul><ul id="436c180d-3821-805f-aec2-df0a0f01f7b1" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>中文名稱：</strong> 花開十二月</li></ul><ul id="436c180d-3821-8089-b0a9-f7b59c68eca3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>英文副標題：</strong> 2027 BOTANICAL CALENDAR</li></ul><ul id="436c180d-3821-80a0-9bec-cae3be25a8e2" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>作品類型：</strong> 年度花卉主題月曆</li></ul><ul id="436c180d-3821-8052-9363-fe576946f5b3" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>成品尺寸：</strong> A5 直式</li></ul><ul id="436c180d-3821-8061-a927-e348dfdee1ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>成品數量：</strong> 封面 1 張＋12 個月份內頁，共 13 張。</li></ul><h3 id="436c180d-3821-80b8-8e6b-d314def68ed0" class="" dir="auto">專案主題介紹</h3><p id="436c180d-3821-8001-9328-fa37d7164844" class="" dir="auto">以一年十二個月份的代表花卉為主角，結合花卉知識、季節特色，以及植物、生態與環境相關紀念日，呈現一年四季不同的花卉之美。</p><p id="436c180d-3821-80bf-ac6b-fd070e1388ea" class="" dir="auto">希望透過具有設計感的花卉插畫與資訊編排，讓月曆不只是日期紀錄工具，也能成為一本介紹植物、花卉與自然環境的視覺圖鑑。</p><hr id="436c180d-3821-80ad-8c01-cb0144750455" dir="auto"/><h2 id="436c180d-3821-806b-bbe7-ec3262b4d469" class="" dir="auto">2. 整體視覺風格</h2><h3 id="436c180d-3821-80cd-b506-c9bf6e3f598c" class="" dir="auto">風格定位</h3><p id="436c180d-3821-80d9-9cb1-eb9376680add" class="" dir="auto">Modern Botanical Illustration（現代花卉插畫）</p><p id="436c180d-3821-802a-a39f-f2b5cb9d88b1" class="" dir="auto">整體風格希望呈現：</p><ul id="436c180d-3821-803f-abe9-c2e17d4d0b5d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">簡約、活潑、清新。</li></ul><ul id="436c180d-3821-80a4-a3dc-fe6ac6dbc9b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">現代扁平化花卉插畫。</li></ul><ul id="436c180d-3821-8044-bc97-e073f096913d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和粉彩搭配適度鮮明的色彩。</li></ul><ul id="436c180d-3821-80a4-a028-d7f945733a56" class="bulleted-list" dir="auto"><li style="list-style-type:disc">細緻的紙張顆粒與復古印刷質感。</li></ul><ul id="436c180d-3821-80b7-abdd-c4a7a64197b6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">有留白、具有編輯設計感的排版。</li></ul><h3 id="436c180d-3821-80f5-b645-cdf7396cfd15" class="" dir="auto">插畫風格</h3><ul id="436c180d-3821-80b9-a910-ed99a6b72305" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用扁平化、簡化的花卉造型。</li></ul><ul id="436c180d-3821-80e2-92da-ffe7fcd9bc86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留花朵本身的辨識特徵，但不追求寫實。</li></ul><ul id="436c180d-3821-8043-969e-d75c0c3dc5f0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">花瓣可使用不規則幾何形狀。</li></ul><ul id="436c180d-3821-8097-aed3-e496c64d92d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可以加入放射狀細線、花蕊、葉脈等細節。</li></ul><ul id="436c180d-3821-80ff-8f0a-e4dcac7126fe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">葉片以大面積色塊及流暢曲線呈現。</li></ul><ul id="436c180d-3821-8073-b6cd-cb7616b6fe8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入輕微紙張顆粒或復古印刷紋理。</li></ul><ul id="436c180d-3821-80e3-ba37-f3688c8fc70d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">避免過度寫實、過度複雜或過度卡通化。</li></ul><h3 id="436c180d-3821-80ed-b949-cb494a76166c" class="" dir="auto">色彩規劃</h3><p id="436c180d-3821-8004-92e0-f700fdf8e4fc" class="" dir="auto">主要色彩：</p><ul id="436c180d-3821-8013-8ca5-fc0ba8e2e30e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白 Cream White</li></ul><ul id="436c180d-3821-801d-9f47-e31567a1bfc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">粉紅 Pink</li></ul><ul id="436c180d-3821-80f9-a9ff-f452584cc8a7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">霧藍 Dusty Blue</li></ul><ul id="436c180d-3821-8081-bae4-c0a05d62c563" class="bulleted-list" dir="auto"><li style="list-style-type:disc">淡紫 Lavender</li></ul><ul id="436c180d-3821-80d1-b860-f5c5956e6d5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油黃 Butter Yellow</li></ul><ul id="436c180d-3821-8092-9fcd-fecfbf03ecc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">蜜桃橘 Peach</li></ul><ul id="436c180d-3821-803b-b585-cf8890d5bb2d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">橄欖綠 Olive Green</li></ul><ul id="436c180d-3821-8035-8014-c669a62ba8f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">鼠尾草綠 Sage Green</li></ul><ul id="436c180d-3821-80e7-b58c-e61dda27b592" class="bulleted-list" dir="auto"><li style="list-style-type:disc">豆沙紅 Dusty Rose</li></ul><p id="436c180d-3821-80a0-850d-dda6fdcb0a89" class="" dir="auto">背景可以依月份變化：</p><ul id="436c180d-3821-80b9-bc35-ede8abb7dd97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">部分月份使用奶油白背景。</li></ul><ul id="436c180d-3821-8060-ab9a-d4ec82b83b4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">部分月份使用粉彩或彩色背景。</li></ul><ul id="436c180d-3821-806f-b6f5-e60a9fba4a77" class="bulleted-list" dir="auto"><li style="list-style-type:disc">背景顏色需呼應當月花卉。</li></ul><ul id="436c180d-3821-80aa-9c1d-c8804b506259" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要 12 個月份都使用相同背景色。</li></ul><ul id="436c180d-3821-807a-9859-e5312612057a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">所有背景必須完整、不透明。</li></ul><h3 id="436c180d-3821-80bf-9d87-d0c3ffeb50bf" class="" dir="auto">主要參考風格</h3><p id="436c180d-3821-80c3-a516-f922628e26f4" class="" dir="auto">喜歡的設計特色：</p><ol type="1" id="436c180d-3821-804c-bf50-c599c7f49b95" class="numbered-list" start="1" dir="auto"><li>花卉插畫簡約、線條明確。</li></ol><ol type="1" id="436c180d-3821-806c-833b-de1e8de80dbe" class="numbered-list" start="2" dir="auto"><li>花朵以獨立色塊及幾何造型呈現。</li></ol><ol type="1" id="436c180d-3821-8036-be71-ddefc785a35a" class="numbered-list" start="3" dir="auto"><li>不同月份使用不同背景配色。</li></ol><ol type="1" id="436c180d-3821-8006-b11d-d0f24b666a88" class="numbered-list" start="4" dir="auto"><li>畫面具有豐富色彩，但不會過度複雜。</li></ol><ol type="1" id="436c180d-3821-809b-b1e1-d88a8ca2340b" class="numbered-list" start="5" dir="auto"><li>插畫與文字之間保留適當留白。</li></ol><ol type="1" id="436c180d-3821-8014-a25a-f633f7e76e7a" class="numbered-list" start="6" dir="auto"><li>整套月曆具有一致的視覺系統。</li></ol><hr id="436c180d-3821-8008-98a7-eeb4edbac6a8" dir="auto"/><h2 id="436c180d-3821-808d-9d04-fd84a21936b7" class="" dir="auto">3. 2027 年十二個月份的花卉配置</h2><table id="436c180d-3821-8010-9cce-e53a4efe8337" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436c180d-3821-800e-806c-f6cc09480a16" dir="ltr"><th id="vhCh" class="simple-table-header-color simple-table-header">月份</th><th id="=gYt" class="simple-table-header-color simple-table-header">花卉中文名稱</th><th id="dGSG" class="simple-table-header-color simple-table-header">英文名稱</th><th id="Bt&lt;A" class="simple-table-header-color simple-table-header">知識介紹方向</th></tr></thead><tbody><tr id="436c180d-3821-8025-9399-d3b24a17895e" dir="ltr"><td id="vhCh" class="">1月</td><td id="=gYt" class="">梅花</td><td id="dGSG" class="">Plum Blossom</td><td id="Bt&lt;A" class="">為什麼梅花能在寒冬綻放？</td></tr><tr id="436c180d-3821-8099-9e68-d76e6eec8e8b" dir="ltr"><td id="vhCh" class="">2月</td><td id="=gYt" class="">鬱金香</td><td id="dGSG" class="">Tulip</td><td id="Bt&lt;A" class="">鬱金香的球根與生長方式</td></tr><tr id="436c180d-3821-80a9-a5bb-f1f2e7278761" dir="ltr"><td id="vhCh" class="">3月</td><td id="=gYt" class="">櫻花</td><td id="dGSG" class="">Cherry Blossom</td><td id="Bt&lt;A" class="">櫻花的不同品種與花期</td></tr><tr id="436c180d-3821-8014-8630-d8f254333ede" dir="ltr"><td id="vhCh" class="">4月</td><td id="=gYt" class="">杜鵑花</td><td id="dGSG" class="">Azalea</td><td id="Bt&lt;A" class="">杜鵑花的品種與生長環境</td></tr><tr id="436c180d-3821-8090-8b3e-e70da66068fb" dir="ltr"><td id="vhCh" class="">5月</td><td id="=gYt" class="">油桐花</td><td id="dGSG" class="">Tung Blossom</td><td id="Bt&lt;A" class="">台灣油桐花與客家文化</td></tr><tr id="436c180d-3821-8088-b173-c839d48587bc" dir="ltr"><td id="vhCh" class="">6月</td><td id="=gYt" class="">繡球花</td><td id="dGSG" class="">Hydrangea</td><td id="Bt&lt;A" class="">土壤酸鹼值如何影響花色？</td></tr><tr id="436c180d-3821-8018-9345-f55691696ad2" dir="ltr"><td id="vhCh" class="">7月</td><td id="=gYt" class="">荷花</td><td id="dGSG" class="">Lotus</td><td id="Bt&lt;A" class="">荷花與睡蓮有什麼不同？</td></tr><tr id="436c180d-3821-801e-a657-f7a5833b9ccc" dir="ltr"><td id="vhCh" class="">8月</td><td id="=gYt" class="">金針花</td><td id="dGSG" class="">Daylily</td><td id="Bt&lt;A" class="">金針花的生長特性與花期</td></tr><tr id="436c180d-3821-809b-b25b-de82094b4326" dir="ltr"><td id="vhCh" class="">9月</td><td id="=gYt" class="">波斯菊</td><td id="dGSG" class="">Cosmos</td><td id="Bt&lt;A" class="">花朵如何吸引昆蟲授粉？</td></tr><tr id="436c180d-3821-808f-9a65-e625fe02e4b2" dir="ltr"><td id="vhCh" class="">10月</td><td id="=gYt" class="">桂花</td><td id="dGSG" class="">Osmanthus</td><td id="Bt&lt;A" class="">桂花的香氣從哪裡來？</td></tr><tr id="436c180d-3821-8027-8e05-d41a1afd2058" dir="ltr"><td id="vhCh" class="">11月</td><td id="=gYt" class="">菊花</td><td id="dGSG" class="">Chrysanthemum</td><td id="Bt&lt;A" class="">菊花有哪些不同的花型？</td></tr><tr id="436c180d-3821-8046-8cac-df6d41820d81" dir="ltr"><td id="vhCh" class="">12月</td><td id="=gYt" class="">山茶花</td><td id="dGSG" class="">Camellia</td><td id="Bt&lt;A" class="">山茶花的花瓣排列與品種</td></tr></tbody></table><p id="436c180d-3821-8062-b9ff-e7182cd4f6f6" class="" dir="auto">花期主要參考台灣的季節特色，但實際開花時間可能因地區、品種及氣候而有所不同。</p><hr id="436c180d-3821-8082-86e0-f65296685937" dir="auto"/><h2 id="436c180d-3821-8089-92b3-eebd9ce25e18" class="" dir="auto">4. 植物與環境相關紀念日</h2><h3 id="436c180d-3821-80af-8bcf-cd484d089e6f" class="" dir="auto">節日安排原則</h3><ol type="1" id="436c180d-3821-80b6-9b13-d2ad0a12b58b" class="numbered-list" start="1" dir="auto"><li>元旦可以保留。</li></ol><ol type="1" id="436c180d-3821-8054-acba-f8a8090fe4ca" class="numbered-list" start="2" dir="auto"><li>其他節日優先選擇植物、花卉、生態、森林及環境保護相關紀念日。</li></ol><ol type="1" id="436c180d-3821-80b3-90d1-c3bc3bf03db8" class="numbered-list" start="3" dir="auto"><li>節日直接標記在月曆對應的日期格內。</li></ol><ol type="1" id="436c180d-3821-8097-89bc-c2e418c6404f" class="numbered-list" start="4" dir="auto"><li>沒有適合的紀念日就留白，不需要刻意填滿。</li></ol><ol type="1" id="436c180d-3821-803c-9b07-c1bdc0e2aca6" class="numbered-list" start="5" dir="auto"><li>不需要為了讓每個月份都有節日而加入無關的節日。</li></ol><ol type="1" id="436c180d-3821-809c-952e-d329c2d116ce" class="numbered-list" start="6" dir="auto"><li>正式製作前須確認 2027 年的日期與紀念日資訊。</li></ol><h3 id="436c180d-3821-807b-bb02-f4fdd6fd3013" class="" dir="auto">目前規劃的紀念日</h3><table id="436c180d-3821-80a9-afe1-fd7e4f0bab34" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="436c180d-3821-804f-b27d-c9dc293d58e2" dir="ltr"><th id="y;dN" class="simple-table-header-color simple-table-header">月份</th><th id="LFko" class="simple-table-header-color simple-table-header">日期</th><th id="y_;~" class="simple-table-header-color simple-table-header">紀念日</th></tr></thead><tbody><tr id="436c180d-3821-80ac-a542-e7d76f7a57dd" dir="ltr"><td id="y;dN" class="">1月</td><td id="LFko" class="">1/1</td><td id="y_;~" class="">元旦</td></tr><tr id="436c180d-3821-8072-88f1-ff547edb0edf" dir="ltr"><td id="y;dN" class="">2月</td><td id="LFko" class="">2/2</td><td id="y_;~" class="">世界濕地日</td></tr><tr id="436c180d-3821-809a-be87-d73fd04bbbec" dir="ltr"><td id="y;dN" class="">3月</td><td id="LFko" class="">3/12</td><td id="y_;~" class="">台灣植樹節</td></tr><tr id="436c180d-3821-804d-a5c4-d286796fb5f1" dir="ltr"><td id="y;dN" class="">3月</td><td id="LFko" class="">3/21</td><td id="y_;~" class="">國際森林日</td></tr><tr id="436c180d-3821-800f-8213-d864dc82c89f" dir="ltr"><td id="y;dN" class="">3月</td><td id="LFko" class="">3/22</td><td id="y_;~" class="">世界水日</td></tr><tr id="436c180d-3821-8043-bf8a-e82e1116b492" dir="ltr"><td id="y;dN" class="">4月</td><td id="LFko" class="">4/22</td><td id="y_;~" class="">世界地球日</td></tr><tr id="436c180d-3821-804c-95dc-c2c7379a9d73" dir="ltr"><td id="y;dN" class="">5月</td><td id="LFko" class="">5/20</td><td id="y_;~" class="">世界蜜蜂日</td></tr><tr id="436c180d-3821-8050-acc6-f24de78be633" dir="ltr"><td id="y;dN" class="">5月</td><td id="LFko" class="">5/22</td><td id="y_;~" class="">國際生物多樣性日</td></tr><tr id="436c180d-3821-80a5-ba1f-e3d7e829c680" dir="ltr"><td id="y;dN" class="">6月</td><td id="LFko" class="">6/5</td><td id="y_;~" class="">世界環境日</td></tr><tr id="436c180d-3821-80e2-99f8-dcb41efa1e8d" dir="ltr"><td id="y;dN" class="">6月</td><td id="LFko" class="">6/8</td><td id="y_;~" class="">世界海洋日</td></tr><tr id="436c180d-3821-802c-85d0-caf0d9900b9c" dir="ltr"><td id="y;dN" class="">6月</td><td id="LFko" class="">6/17</td><td id="y_;~" class="">世界防治荒漠化與乾旱日</td></tr><tr id="436c180d-3821-806a-9fa6-dea944db5f1f" dir="ltr"><td id="y;dN" class="">9月</td><td id="LFko" class="">9/7</td><td id="y_;~" class="">國際清潔空氣藍天日</td></tr><tr id="436c180d-3821-80cc-a3ad-c8c231d1c3ae" dir="ltr"><td id="y;dN" class="">12月</td><td id="LFko" class="">12/5</td><td id="y_;~" class="">世界土壤日</td></tr></tbody></table><p id="436c180d-3821-807c-9bb3-f06ed76029c6" class="" dir="auto">沒有列入紀念日的月份不需要額外安排節日。</p><hr id="436c180d-3821-80ec-961c-fb3728403835" dir="auto"/><h2 id="436c180d-3821-8040-ad0e-e8977e3b92af" class="" dir="auto">5. 每月月曆版面規劃</h2><h3 id="436c180d-3821-8050-8158-f6e7a99ea7e3" class="" dir="auto">基本內容</h3><p id="436c180d-3821-80d9-8670-fdeb9e71d3a4" class="" dir="auto">每張月曆建議包含：</p><ol type="1" id="436c180d-3821-80e0-b8f0-c47035e2c9f0" class="numbered-list" start="1" dir="auto"><li>月份英文名稱及年份。</li></ol><ol type="1" id="436c180d-3821-80a9-b214-cb3cc586ef2e" class="numbered-list" start="2" dir="auto"><li>花卉中文名稱、英文名稱及學名。</li></ol><ol type="1" id="436c180d-3821-80fc-abdf-f59156a2e580" class="numbered-list" start="3" dir="auto"><li>當月代表花卉插畫。</li></ol><ol type="1" id="436c180d-3821-80fb-bd49-e925ca10e9e6" class="numbered-list" start="4" dir="auto"><li>一段簡短花卉知識。</li></ol><ol type="1" id="436c180d-3821-805b-842a-c04b000c7a0a" class="numbered-list" start="5" dir="auto"><li>花期、原產地或其他植物特色。</li></ol><ol type="1" id="436c180d-3821-8035-a867-c7e4da9c3edc" class="numbered-list" start="6" dir="auto"><li>月曆日期表。</li></ol><ol type="1" id="436c180d-3821-8095-90f6-fa3ad1c14914" class="numbered-list" start="7" dir="auto"><li>當月相關紀念日（若有）。</li></ol><h3 id="436c180d-3821-80b4-988a-f41ac3fd73d0" class="" dir="auto">版面配置</h3><p id="436c180d-3821-8032-9fbe-db98106b366a" class="" dir="auto"><strong>上半部：月份與花卉主視覺</strong></p><ul id="436c180d-3821-8036-80ef-d09f1a7f9149" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放置月份、年份及花卉名稱。</li></ul><ul id="436c180d-3821-806d-9b35-d14bf9c7eb1d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">以當月花卉插畫作為主要視覺。</li></ul><ul id="436c180d-3821-80a0-90af-c777f22535cd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">插畫可以置中，也可以採左右延伸構圖。</li></ul><ul id="436c180d-3821-80d1-93dc-dc2b68162de3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留適當留白。</li></ul><p id="436c180d-3821-8068-a47f-c11a97ec2636" class="" dir="auto"><strong>中間或下方：月曆日期區</strong></p><ul id="436c180d-3821-8069-962b-fd28699b89e3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用七欄日期格。</li></ul><ul id="436c180d-3821-804b-a57e-f88d06605446" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星期日到星期六依序排列。</li></ul><ul id="436c180d-3821-80f8-a51d-fc04bd2827c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期格需要夠大，方便實際書寫。</li></ul><ul id="436c180d-3821-8030-84ee-f963aec0433c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紀念日直接標示在相應日期格內。</li></ul><p id="436c180d-3821-8081-b313-cfea48a3df87" class="" dir="auto"><strong>下方：花卉知識與資料連結</strong></p><ul id="436c180d-3821-8026-abef-d4a1279f9bdd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">放置簡短植物知識。</li></ul><ul id="436c180d-3821-80f2-87e9-f7d94a920da0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可搭配花期、原產地、花語等資訊。</li></ul><h3 id="436c180d-3821-8037-88bb-cc05df77f6b7" class="" dir="auto">日期與星期顏色規則</h3><ul id="436c180d-3821-8031-973b-d92c02d22bd9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">星期六與星期日的日期數字必須使用同一種顏色。</li></ul><ul id="436c180d-3821-8028-b0ad-ff04ed2d9dad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平日日期使用另一種顏色。</li></ul><ul id="436c180d-3821-8046-aa36-c59ff1e81064" class="bulleted-list" dir="auto"><li style="list-style-type:disc">週末可以使用粉紅色或當月的強調色。</li></ul><ul id="436c180d-3821-80bf-a577-eb36673ac798" class="bulleted-list" dir="auto"><li style="list-style-type:disc">平日建議使用深綠、深棕等容易閱讀的顏色。</li></ul><ul id="436c180d-3821-8076-ade7-edbcfbdf6cdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">紀念日可以使用小色塊、圓點或小標籤標示。</li></ul><ul id="436c180d-3821-8037-97ce-e9a83ee57595" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要因為節日而讓日期數字顏色失去一致性。</li></ul><h3 id="436c180d-3821-808e-bd81-eab1cac9de74" class="" dir="auto">日期正確性</h3><p id="436c180d-3821-806d-a98e-d946a8892c76" class="" dir="auto">所有月份必須按照 2027 年實際的星期與日期排列。</p><p id="436c180d-3821-80cc-bd95-c49ba700d284" class="" dir="auto">正式輸出前需要檢查：</p><ul id="436c180d-3821-80ae-b553-ed70bfd88a0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每月第一天對應的星期。</li></ul><ul id="436c180d-3821-80eb-b578-fc2bdc1fd115" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每月最後一天。</li></ul><ul id="436c180d-3821-80a6-bdcf-faf1add97319" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期排列是否正確。</li></ul><ul id="436c180d-3821-8049-a629-d115c139feac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節日是否標記在正確日期。</li></ul><ul id="436c180d-3821-8020-a7ea-ce91602384f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是否有錯誤的月份或日期標籤。</li></ul><hr id="436c180d-3821-80c1-a849-ea36c00b0026" dir="auto"/><h2 id="436c180d-3821-8023-a33a-f477f81f08c0" class="" dir="auto">6. 封面設計方向</h2><h3 id="436c180d-3821-80d6-a2b3-de05d99e6618" class="" dir="auto">封面標題</h3><p id="436c180d-3821-806c-8ccd-f58c2af16f4d" class="" dir="auto">BLOOMING DAYS</p><p id="436c180d-3821-802e-a1d4-c7ab9fc7faab" class="" dir="auto">2027 BOTANICAL CALENDAR</p><h3 id="436c180d-3821-80ca-b7d3-e51f0a41d9d3" class="" dir="auto">設計概念</h3><p id="436c180d-3821-8043-a79d-f68d37ce6edf" class="" dir="auto">以十二種花卉的組合插畫作為主視覺，呈現一年四季花卉交替綻放的概念。</p><h3 id="436c180d-3821-8084-ae52-e7588d97fe62" class="" dir="auto">視覺設定</h3><ul id="436c180d-3821-8048-965b-e18e32db3aea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白作為主要背景。</li></ul><ul id="436c180d-3821-803f-8085-ec4ebdf6c506" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用粉紅、霧藍、淡紫、黃色與綠色。</li></ul><ul id="436c180d-3821-803a-aff8-c00dbe6f4088" class="bulleted-list" dir="auto"><li style="list-style-type:disc">多種花卉從畫面四周延伸。</li></ul><ul id="436c180d-3821-802d-9e48-e5828344fc20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央保留標題空間。</li></ul><ul id="436c180d-3821-8061-ae6d-daa283bfdf08" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用深綠色襯線字體。</li></ul><ul id="436c180d-3821-8020-a5dc-f483dc69d64f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">加入細緻紙張紋理與少量裝飾元素。</li></ul><ul id="436c180d-3821-80e6-898e-d1cc9678dc02" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不需要日期資訊。</li></ul><h3 id="436c180d-3821-80c4-97b4-faf662c53db6" class="" dir="auto">已生成的封面初稿</h3><p id="436c180d-3821-80eb-b866-e452697535f1" class="" dir="auto">目前已完成一張封面視覺初稿，主要特色：</p><ul id="436c180d-3821-80d2-9493-e034edc6615f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">奶油白背景。</li></ul><ul id="436c180d-3821-801b-ad24-f4bfaa2c46fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">四周以大型花卉插畫圍繞。</li></ul><ul id="436c180d-3821-803d-bfd7-d86b62f542cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">中央為 BLOOMING DAYS 標題。</li></ul><ul id="436c180d-3821-808c-966b-deb8e509f93f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">下方標示 2027 BOTANICAL CALENDAR。</li></ul><ul id="436c180d-3821-8066-8eb7-dac9b2155db5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用粉紅、藍、紫、黃及綠色組合。</li></ul><p id="436c180d-3821-8084-bf68-ff6c8a866a8c" class="" dir="auto">正式版可以再確認花卉是否需要更明確地對應已選定的十二種植物。</p><hr id="436c180d-3821-8097-9e06-f9e4a0439468" dir="auto"/><h2 id="436c180d-3821-80f0-afbc-d19140e5feaf" class="" dir="auto">7. 後續製作注意事項</h2><ul id="436c180d-3821-8077-a660-fd2caba58c53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">12 張月曆必須維持一致的視覺系統。</li></ul><ul id="436c180d-3821-80eb-b952-cb5b3403a34a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每個月份可以改變花卉構圖與背景顏色。</li></ul><ul id="436c180d-3821-8003-9d8a-f020ea1c0ddf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要讓每張月曆看起來完全一樣。</li></ul><ul id="436c180d-3821-8038-87cd-ce195b4386cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不要過度增加裝飾元素。</li></ul><ul id="436c180d-3821-80e4-b06b-f83ba882c2fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">保留適當留白。</li></ul><ul id="436c180d-3821-8074-8988-ec6f47f5aaaa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">日期格必須清楚且實用。</li></ul><ul id="436c180d-3821-803d-ab10-c49a8508bac8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">節日必須放在正確的日期格內。</li></ul><ul id="436c180d-3821-80ad-abb9-e44fe3d3d698" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沒有相關紀念日的月份可以留白。</li></ul><ul id="436c180d-3821-80ec-9299-f8c1e3807d76" class="bulleted-list" dir="auto"><li style="list-style-type:disc">所有植物學名、花卉知識及紀念日資訊都必須校對。</li></ul><ul id="436c180d-3821-80d8-b519-ca7d5b1515ec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AI 生成圖片中的文字及日期可能有錯誤，正式文字與日期建議另外使用 Photoshop、Illustrator 或其他排版軟體製作。</li></ul><ul id="436c180d-3821-808b-800d-fbfd0d9030d7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">正式印刷前需設定出血與安全範圍。</li></ul><p id="436c180d-3821-80e1-b8c2-e17bd6469542" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

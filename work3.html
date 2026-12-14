@@ -1,0 +1,820 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>配色與字體練習</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><nav aria-label="作業導覽" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 24px;padding:12px 16px;border:1px solid #d8d9d3;background:#f6f5f0;font:14px/1.6 system-ui,sans-serif;color:#242a2d"><a href="index.html#ai-learning" style="color:#42677c;font-weight:700;text-decoration:none">← 返回個人首頁</a><span> / 03 · 作業三</span></nav><article id="3e9c180d-3821-80d4-804b-e0194f3c5866" class="page sans"><header><h1 class="page-title" dir="auto">配色與字體練習</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><hr id="3e9c180d-3821-80f0-959f-cf572d156d93" dir="auto"/><h1 id="3e9c180d-3821-80e4-bbe6-d45264398d7a" class="" dir="auto">藍色 × 咖啡色配色研究</h1><p id="3e9c180d-3821-80f8-9839-cae6d9c09018" class="" dir="auto"><a href="https://chatgpt.com/share/6aba50d7-54dc-83e8-b023-c4f368e4b464">https://chatgpt.com/share/6aba50d7-54dc-83e8-b023-c4f368e4b464</a></p><figure id="3e9c180d-3821-80b4-b877-db9f3f2135f6" class="image" style="text-align:left" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8807_13_55.png" dir="ltr"><a href="assets/work3/image-01.png"><img style="width:432px" src="assets/work3/image-01.png"/></a></figure><p id="3e9c180d-3821-8079-86b6-c8601b066b56" class="" dir="auto">
+</p><h2 id="3e9c180d-3821-80e8-8885-e94dfd2f84ee" class="" dir="auto">一、配色組成</h2><h3 id="3e9c180d-3821-8058-9ad1-fdf93d1fe7ab" class="" dir="auto">#84A9BE × #6F4E37</h3><table id="3e9c180d-3821-8074-82b4-c5b640e14a52" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9c180d-3821-80f2-af1d-d904f792a139" dir="ltr"><th id="nTg&lt;" class="simple-table-header-color simple-table-header">色彩</th><th id="uqcR" class="simple-table-header-color simple-table-header">色號</th><th id="VRRZ" class="simple-table-header-color simple-table-header">色彩特性</th><th id="dv]W" class="simple-table-header-color simple-table-header">聯想</th></tr></thead><tbody><tr id="3e9c180d-3821-8032-86c0-c7e087e95b1c" dir="ltr"><td id="nTg&lt;" class="">灰調淺藍</td><td id="uqcR" class=""><code>#84A9BE</code></td><td id="VRRZ" class="">低彩度、中明度、偏冷</td><td id="dv]W" class="">天空、霧氣、雨後空氣、牛仔布</td></tr><tr id="3e9c180d-3821-8093-80dd-f0391fd6888d" dir="ltr"><td id="nTg&lt;" class="">深咖啡</td><td id="uqcR" class=""><code>#6F4E37</code></td><td id="VRRZ" class="">低彩度、低明度、偏暖</td><td id="dv]W" class="">咖啡、木頭、皮革、泥土</td></tr></tbody></table><p id="3e9c180d-3821-802d-bfab-f58c1cd92e7e" class="" dir="auto">這組配色主要透過<strong>冷暖色對比</strong>形成視覺平衡：</p><blockquote id="3e9c180d-3821-80d9-ac43-d3eab826509e" class="" dir="auto"><strong>藍色的清爽與冷靜 × 咖啡色的溫暖與穩定</strong></blockquote><p id="3e9c180d-3821-80e7-b24c-e69d9460d6a3" class="" dir="auto">#84A9BE 相較於鮮豔的藍色更加柔和，降低了藍色原本的冷感；#6F4E37 則提供較深的視覺重量，使整體不會過於輕飄。</p><hr id="3e9c180d-3821-80ea-aa90-efccb4cd5d1d" dir="auto"/><h2 id="3e9c180d-3821-80f8-84e4-d50f2329f075" class="" dir="auto">二、帶來的風格與印象</h2><h3 id="3e9c180d-3821-80dd-9966-d60001582b99" class="" dir="auto">1. 溫暖而沉靜</h3><p id="3e9c180d-3821-80ee-bc33-e0ce3a8fbdfa" class="" dir="auto">藍色具有冷靜、清爽、安定的特質；咖啡色則帶來溫暖、穩定與踏實感。</p><p id="3e9c180d-3821-8052-9094-e1bd9c4ed9e8" class="" dir="auto">兩者搭配後，形成介於冷與暖之間的平衡，不會像藍＋白那麼清冷，也不會像暖色系配色那麼熱烈。</p><p id="3e9c180d-3821-8050-b08c-f3debae013ae" class="" dir="auto"><strong>關鍵字：</strong></p><ul id="3e9c180d-3821-80c4-91ee-d409f6203bd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">安靜</li></ul><ul id="3e9c180d-3821-80b5-85b0-d9372b0fb728" class="bulleted-list" dir="auto"><li style="list-style-type:disc">溫暖</li></ul><ul id="3e9c180d-3821-8042-8486-f39411fe497d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">舒適</li></ul><ul id="3e9c180d-3821-8063-b0bf-c666d75a6b0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">沉穩</li></ul><hr id="3e9c180d-3821-80db-8fa2-c811abe5aba4" dir="auto"/><h3 id="3e9c180d-3821-80c7-aec3-edc264eec17d" class="" dir="auto">2. 復古 × 現代</h3><p id="3e9c180d-3821-80a0-be79-f70b79cdb0a4" class="" dir="auto">#6F4E37 本身帶有咖啡、皮革、木質等復古元素，而 #84A9BE 則具有較現代的灰藍色調。</p><p id="3e9c180d-3821-80b7-ba30-ce2cef887afc" class="" dir="auto">因此兩者搭配不會產生過於老派的復古感，而是形成：</p><blockquote id="3e9c180d-3821-8049-8451-fe461c84676b" class="" dir="auto"><strong>現代設計中的復古氛圍</strong></blockquote><p id="3e9c180d-3821-802f-9f87-d6cb7ea4840a" class="" dir="auto">適合運用在：</p><ul id="3e9c180d-3821-80c2-a6a1-ee9053ea8922" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡廳</li></ul><ul id="3e9c180d-3821-8014-ae84-d33d4df504ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">選物店</li></ul><ul id="3e9c180d-3821-80e4-93df-dd8d7b188a07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌</li></ul><ul id="3e9c180d-3821-8039-a5a1-c49b27b8e20e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">底片攝影</li></ul><ul id="3e9c180d-3821-8089-8cd7-e2926adf7274" class="bulleted-list" dir="auto"><li style="list-style-type:disc">生活風格品牌</li></ul><ul id="3e9c180d-3821-8016-b903-e84fe3350fa0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">服裝</li></ul><ul id="3e9c180d-3821-80ef-b8b5-fd6ce62ff543" class="bulleted-list" dir="auto"><li style="list-style-type:disc">書籍與包裝</li></ul><hr id="3e9c180d-3821-8053-b1b1-cab1f86add7d" dir="auto"/><h3 id="3e9c180d-3821-80f7-adc9-dfa263c85047" class="" dir="auto">3. 自然與生活感</h3><p id="3e9c180d-3821-80ec-9aee-cac72de3f187" class="" dir="auto">兩種顏色都能從自然與日常生活中找到對應：</p><p id="3e9c180d-3821-806c-9980-c1756417a680" class="" dir="auto"><strong>#84A9BE</strong></p><p id="3e9c180d-3821-802b-8950-c005e2bb7d88" class="" dir="auto">→ 天空、霧、雨後的空氣、藍灰色布料</p><p id="3e9c180d-3821-8060-9749-d1dc9084a038" class="" dir="auto"><strong>#6F4E37</strong></p><p id="3e9c180d-3821-8064-bd1a-ed3d4a920162" class="" dir="auto">→ 木頭、咖啡豆、皮革、泥土</p><p id="3e9c180d-3821-80c6-a9d5-cf87822fd3fa" class="" dir="auto">因此整體容易產生自然、舒服且具有生活氣息的印象。</p><p id="3e9c180d-3821-80da-804d-cf115d8cb0fa" class="" dir="auto">這種自然感不同於藍綠配色的「森林、植物」，而更接近：</p><blockquote id="3e9c180d-3821-8094-8ca9-e091e7bfaf91" class="" dir="auto"><strong>木質家具 × 天空 × 咖啡 × 布料</strong></blockquote><p id="3e9c180d-3821-8050-8403-eaed2079330c" class="" dir="auto">呈現安靜、成熟的生活美學。</p><hr id="3e9c180d-3821-8010-9768-c5613d36a317" dir="auto"/><h3 id="3e9c180d-3821-80fb-8e8a-f112b29ec1ba" class="" dir="auto">4. 秋冬感，但不過於厚重</h3><p id="3e9c180d-3821-8013-8013-ff67d708f0c0" class="" dir="auto">藍色與咖啡色經常出現在秋冬服裝搭配中。</p><p id="3e9c180d-3821-8083-8c3c-dd36c92b8e9e" class="" dir="auto">例如：</p><blockquote id="3e9c180d-3821-807c-b3d0-cd777d358396" class="" dir="auto"><strong>灰藍針織衫 × 咖啡色外套／皮鞋／皮包</strong></blockquote><p id="3e9c180d-3821-80d3-a54f-f5ae72f8e4d6" class="" dir="auto">咖啡色提供秋冬常見的溫暖與厚重感，而 #84A9BE 可以降低整體的沉重程度，使配色依然保持清爽。</p><p id="3e9c180d-3821-8049-9fea-c8f3bf1b4831" class="" dir="auto">因此可以形成：</p><blockquote id="3e9c180d-3821-80ee-bba3-c3f29496a1ca" class="" dir="auto"><strong>溫暖的秋冬氛圍 × 清爽的視覺感</strong></blockquote><hr id="3e9c180d-3821-8086-affc-d15ea97210fb" dir="auto"/><h2 id="3e9c180d-3821-806a-94bc-e7f74438c452" class="" dir="auto">三、生活中的配色案例</h2><h3 id="3e9c180d-3821-80eb-8b1f-d4321e789e78" class="" dir="auto">☕ 咖啡廳裝潢</h3><p id="3e9c180d-3821-80e6-af53-c9256a89d6b2" class="" dir="auto">藍色可以出現在牆面、沙發、椅墊等位置；咖啡色則可以透過木質桌椅、皮革座椅與家具呈現。</p><p id="3e9c180d-3821-8036-ba73-d594c08c38d4" class="" dir="auto"><strong>藍色：</strong> 提供視覺焦點與沉靜感</p><p id="3e9c180d-3821-80b8-aac9-c31c5b805aa7" class="" dir="auto"><strong>咖啡色：</strong> 提供溫度、自然材質與舒適感</p><p id="3e9c180d-3821-8051-b5a8-c84f849d15bf" class="" dir="auto">整體可以營造：</p><blockquote id="3e9c180d-3821-8089-ba19-f472b790752b" class="" dir="auto"><strong>沉靜、溫暖、有質感的咖啡廳氛圍</strong></blockquote><hr id="3e9c180d-3821-802d-b81e-edae204ff0d9" dir="auto"/><h3 id="3e9c180d-3821-80a6-a632-e32dd19e1199" class="" dir="auto">👖 秋冬穿搭</h3><p id="3e9c180d-3821-80ff-99dc-ed6714a45e46" class="" dir="auto">常見搭配包括：</p><ul id="3e9c180d-3821-8037-a2e4-e88588739a8c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色牛仔褲 × 咖啡色皮帶</li></ul><ul id="3e9c180d-3821-8025-9a93-fdbe998cc3b4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">藍色襯衫 × 咖啡色皮鞋</li></ul><ul id="3e9c180d-3821-80c9-84da-fec24c157ea9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">灰藍針織衫 × 棕色外套</li></ul><ul id="3e9c180d-3821-80ff-ac72-ccf709712c95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍大衣 × 咖啡色皮包</li></ul><p id="3e9c180d-3821-8062-919c-f806574e3124" class="" dir="auto">藍色建立整體色調，咖啡色則透過皮革、鞋子或配件增加溫度與質感。</p><p id="3e9c180d-3821-8062-ae35-dacdac33dd6a" class="" dir="auto">整體容易呈現：</p><blockquote id="3e9c180d-3821-80a9-91d2-c83ba89100c4" class="" dir="auto"><strong>休閒 × 復古 × 成熟 × 生活感</strong></blockquote><hr id="3e9c180d-3821-8044-953e-d36bdc3f53e4" dir="auto"/><h3 id="3e9c180d-3821-8039-b2a9-f3739842377e" class="" dir="auto">🛋️ 室內設計</h3><p id="3e9c180d-3821-80c7-8e0d-eb297b8a27b8" class="" dir="auto">例如：</p><blockquote id="3e9c180d-3821-8089-ad27-c6af00469ec3" class="" dir="auto"><strong>藍色沙發 × 咖啡色木質家具</strong></blockquote><p id="3e9c180d-3821-80d4-9f5f-ecceac1deaf0" class="" dir="auto">咖啡色作為空間中的基礎色，藍色則成為視覺焦點，可以營造沉穩但不過度厚重的空間。</p><hr id="3e9c180d-3821-8072-9569-faa728f0b550" dir="auto"/><h3 id="3e9c180d-3821-800c-a081-e58bae7ca048" class="" dir="auto">📚 書籍、文具與包裝</h3><p id="3e9c180d-3821-80b9-95a3-fcf80c3b5388" class="" dir="auto">例如：</p><blockquote id="3e9c180d-3821-8045-a981-c1bde283d639" class="" dir="auto"><strong>靛藍／灰藍 × 牛皮紙色</strong></blockquote><p id="3e9c180d-3821-8035-a17b-fc2efc949e0b" class="" dir="auto">咖啡色的紙材搭配藍色印刷，可以產生：</p><ul id="3e9c180d-3821-800f-9c9b-d8726c9fc9f6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">復古</li></ul><ul id="3e9c180d-3821-8052-8489-fe4ec65c7c06" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手作</li></ul><ul id="3e9c180d-3821-808e-8cd9-d14d306b8788" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文藝</li></ul><ul id="3e9c180d-3821-80ce-9c13-f3a42056126b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然</li></ul><p id="3e9c180d-3821-8043-95df-f18283430ddb" class="" dir="auto">的視覺印象。</p><p id="3e9c180d-3821-806e-b9f6-eb2a60d627a9" class="" dir="auto">適合獨立書店、咖啡品牌、生活選物與文具設計。</p><hr id="3e9c180d-3821-80dd-8c92-e9133e95329f" dir="auto"/><h2 id="3e9c180d-3821-8085-9f73-eaa85884a148" class="" dir="auto">四、配色比例建議</h2><h3 id="3e9c180d-3821-8096-837b-d50f1dfa1bd3" class="" dir="auto">A. 藍色主導</h3><ul id="3e9c180d-3821-80df-8f25-c05f83ec0d0e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">#84A9BE：60%</li></ul><ul id="3e9c180d-3821-8096-9794-cee8d0e6da4f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">#6F4E37：25%</li></ul><ul id="3e9c180d-3821-8048-a2d0-e81e49bc6507" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暖米白：15%</li></ul><p id="3e9c180d-3821-8090-9b8f-ee23d4673edc" class="" dir="auto"><strong>風格：</strong> 清爽、文藝、生活感</p><p id="3e9c180d-3821-806c-b209-e5a27cd35020" class="" dir="auto">適合：</p><ul id="3e9c180d-3821-804c-a937-d56c7e756451" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報</li></ul><ul id="3e9c180d-3821-80cc-8a6c-e2c19e8be7e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌</li></ul><ul id="3e9c180d-3821-8086-97e8-f3789852bca6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌視覺</li></ul><ul id="3e9c180d-3821-802b-ae29-d67c1cfb748f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">文具</li></ul><hr id="3e9c180d-3821-8047-990c-f7b33f14085d" dir="auto"/><h3 id="3e9c180d-3821-8029-8348-e734b126ec85" class="" dir="auto">B. 咖啡色主導</h3><ul id="3e9c180d-3821-8072-aa23-ee2a8fe5dbc3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">#6F4E37：50%</li></ul><ul id="3e9c180d-3821-80c3-b7b3-fc91d8396cbd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">#84A9BE：35%</li></ul><ul id="3e9c180d-3821-809e-8e9d-c468e5407a7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">暖米白：15%</li></ul><p id="3e9c180d-3821-8099-878f-c7f65c42f610" class="" dir="auto"><strong>風格：</strong> 溫暖、成熟、復古</p><p id="3e9c180d-3821-800f-b112-f85d9e4fcafc" class="" dir="auto">適合：</p><ul id="3e9c180d-3821-8079-9f13-c2284f74918f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡廳</li></ul><ul id="3e9c180d-3821-80d5-a2ba-c15f7e085ed1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">服裝</li></ul><ul id="3e9c180d-3821-806c-b1a6-d9a87effce14" class="bulleted-list" dir="auto"><li style="list-style-type:disc">包裝</li></ul><ul id="3e9c180d-3821-80a5-9634-eea5a130582d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">室內設計</li></ul><hr id="3e9c180d-3821-80a0-bd13-df0f4e880041" dir="auto"/><h3 id="3e9c180d-3821-8004-990f-e05b678c67a1" class="" dir="auto">C. 加入暖米白</h3><p id="3e9c180d-3821-800b-9704-fe29c1c64b3f" class="" dir="auto">推薦第三色：</p><p id="3e9c180d-3821-8023-a6bf-d52831b744b9" class="" dir="auto"><code><strong>#F2E9DC</strong></code><strong> 暖米白</strong></p><p id="3e9c180d-3821-8062-802b-f877a3a69182" class="" dir="auto">形成：</p><blockquote id="3e9c180d-3821-80fd-999d-e66a865d7758" class="" dir="auto"><strong>#84A9BE 灰藍 × #6F4E37 咖啡 × #F2E9DC 暖米白</strong></blockquote><p id="3e9c180d-3821-80c2-bb9c-f9b7a7587842" class="" dir="auto">米白可以作為兩種色彩之間的緩衝，增加留白與柔和感，使整體更加平衡。</p><hr id="3e9c180d-3821-8084-ab76-c7391dec48aa" dir="auto"/><h2 id="3e9c180d-3821-804e-9f6c-ef3bb058cd3b" class="" dir="auto">五、配色特色總結</h2><h3 id="3e9c180d-3821-8061-82cc-f0c2081f3166" class="" dir="auto">色彩關係</h3><p id="3e9c180d-3821-805f-a007-e850ebb26f6d" class="" dir="auto"><strong>冷色 × 暖色</strong></p><h3 id="3e9c180d-3821-80da-85e0-eb898a05c5eb" class="" dir="auto">核心特色</h3><p id="3e9c180d-3821-804c-852c-d6ae85f347ff" class="" dir="auto"><strong>清爽 × 溫暖</strong></p><p id="3e9c180d-3821-80c9-a518-daa10961af71" class="" dir="auto"><strong>現代 × 復古</strong></p><p id="3e9c180d-3821-8033-9e3c-fb2f1e8945dc" class="" dir="auto"><strong>自然 × 生活</strong></p><p id="3e9c180d-3821-800f-b0f4-ffae2fd1001c" class="" dir="auto"><strong>輕盈 × 穩定</strong></p><h3 id="3e9c180d-3821-803d-92be-c23ae3dcb368" class="" dir="auto">整體印象</h3><blockquote id="3e9c180d-3821-80e0-a4e0-e4f0cd1eed88" class="" dir="auto"><strong>溫柔、沉靜、自然、復古、文藝、有生活感</strong></blockquote><p id="3e9c180d-3821-807e-8a24-fb24544f837e" class="" dir="auto">相較於藍＋黃色的活潑與強烈對比，藍＋咖啡色更偏向<strong>柔和、成熟與生活風格</strong>；而 #84A9BE × #6F4E37 又因為藍色明度較高，因此比深藍＋深咖啡更加輕盈。</p><h3 id="3e9c180d-3821-804b-8d55-f949353b71ac" class="" dir="auto">配色風格關鍵句</h3><blockquote id="3e9c180d-3821-804c-9ac1-ef71e73c6504" class="" dir="auto"><strong>以灰藍與暖棕形成冷暖平衡，在清爽與溫暖之間建立帶有復古質感的生活氛圍。</strong></blockquote><p id="3e9c180d-3821-80ca-b62b-f4a87c33574c" class="" dir="auto">
+</p><hr id="3e9c180d-3821-80be-8483-d51fe3999978" dir="auto"/><h1 id="3e9c180d-3821-80ef-84d0-c5ca845ae010" class="" dir="auto">Palmeria 字體分析</h1><p id="3e9c180d-3821-8041-9710-fc2802c2df1b" class="" dir="auto"><a href="https://chatgpt.com/share/6aba50ed-7e98-83e8-adaa-71764996fed5">https://chatgpt.com/share/6aba50ed-7e98-83e8-adaa-71764996fed5</a></p><figure id="3e9c180d-3821-8095-9bc8-c26fefd4134c" class="image" data-notion-image="ChatGPT_Image_2026%E5%B9%B49%E6%9C%8828%E6%97%A5_%E4%B8%8B%E5%8D%8807_32_10.png" dir="ltr"><a href="assets/work3/image-02.png"><img src="assets/work3/image-02.png"/></a></figure><h2 id="3e9c180d-3821-8014-b006-f2ab69d9e53d" class="" dir="auto">1. 字體基本特徵</h2><p id="3e9c180d-3821-80c5-b115-d3eb66d6389f" class="" dir="auto"><strong>Palmeria</strong> 是由 Blankids Studio 製作的 Script／手寫類字體，具有明顯的連筆與裝飾性曲線。</p><p id="3e9c180d-3821-80e0-a5ed-f912ac1f09a6" class="" dir="auto">整體並非隨性潦草的手寫字，而是經過設計與整理的優雅手寫字，因此具有較強的品牌識別與視覺風格。</p><h3 id="3e9c180d-3821-8081-94e5-e6a7f920b9aa" class="" dir="auto">關鍵字</h3><blockquote id="3e9c180d-3821-803a-83f8-e0925d00ef77" class="" dir="auto"><strong>優雅｜復古｜浪漫｜手寫｜精緻</strong></blockquote><hr id="3e9c180d-3821-8078-a688-ce2dcec11451" dir="auto"/><h2 id="3e9c180d-3821-803d-a001-f4e05b584979" class="" dir="auto">2. 字形特色</h2><h3 id="3e9c180d-3821-80a5-b78c-f68e804480fa" class="" dir="auto">① 流動的筆畫</h3><p id="3e9c180d-3821-80cf-bee4-d04b7cbd01ba" class="" dir="auto">字母具有明顯的書寫方向與連續性，筆畫從起筆、延伸到收筆形成流暢的視覺動線。</p><p id="3e9c180d-3821-80e6-b92a-e3db7e0347a1" class="" dir="auto">因此具有：</p><ul id="3e9c180d-3821-808e-9bf1-eff9a873c717" class="bulleted-list" dir="auto"><li style="list-style-type:disc">流動感</li></ul><ul id="3e9c180d-3821-80a1-99f3-e4b1bcb3741d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">柔和感</li></ul><ul id="3e9c180d-3821-8086-9585-e4eb75013697" class="bulleted-list" dir="auto"><li style="list-style-type:disc">手寫感</li></ul><ul id="3e9c180d-3821-80da-b410-d84e966d20ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">自然的書寫節奏</li></ul><hr id="3e9c180d-3821-80c1-b88f-edc0ee3a1ea2" dir="auto"/><h3 id="3e9c180d-3821-80b1-be4d-f59b7df3ca73" class="" dir="auto">② 高比例的曲線</h3><p id="3e9c180d-3821-8064-9667-fcc06b70e03d" class="" dir="auto">Palmeria 大量運用曲線與弧線，部分字母的上下延伸與字尾也具有裝飾效果。</p><p id="3e9c180d-3821-80e6-ad17-c22cfb7eeb16" class="" dir="auto">因此：</p><blockquote id="3e9c180d-3821-80d8-9afa-c84212a70067" class="" dir="auto"><strong>字母本身就具有一定的裝飾性。</strong></blockquote><p id="3e9c180d-3821-8064-9a96-fd029d92ab7a" class="" dir="auto">使用時不需要加入過多額外裝飾，文字本身就能成為視覺元素。</p><hr id="3e9c180d-3821-80c4-b96b-ca9637f4947b" dir="auto"/><h3 id="3e9c180d-3821-805a-9e92-c25e09e19381" class="" dir="auto">③ 連筆與簽名感</h3><p id="3e9c180d-3821-8074-b40e-e15e533a6d0b" class="" dir="auto">字母之間具有連續的書寫感，使文字不像一般制式印刷字體，而更接近：</p><blockquote id="3e9c180d-3821-80f4-bf38-eaca62783a94" class="" dir="auto"><strong>個人簽名／品牌手寫 Logo</strong></blockquote><p id="3e9c180d-3821-8003-b021-f02103c0eebf" class="" dir="auto">因此特別適合用於：</p><ul id="3e9c180d-3821-80af-ab3d-d6ddf3ee395c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Logo</li></ul><ul id="3e9c180d-3821-802b-a720-ccd226939402" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱</li></ul><ul id="3e9c180d-3821-807c-9cc5-e9c0c797cc5b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報標題</li></ul><ul id="3e9c180d-3821-808b-9920-d767820a5b6f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動名稱</li></ul><ul id="3e9c180d-3821-800a-b002-ccc24059fd80" class="bulleted-list" dir="auto"><li style="list-style-type:disc">封面主標</li></ul><ul id="3e9c180d-3821-80d7-9528-f649b302292a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群視覺</li></ul><hr id="3e9c180d-3821-80b7-b77f-d120b271742a" dir="auto"/><h3 id="3e9c180d-3821-8040-8484-fc00ba97aa7b" class="" dir="auto">④ 細緻而非厚重</h3><p id="3e9c180d-3821-80bd-bbb0-f8c8da071712" class="" dir="auto">Palmeria 的特色並不是透過粗字重製造強烈存在感，而是利用：</p><blockquote id="3e9c180d-3821-800f-ab8f-d5ec269522e0" class="" dir="auto"><strong>曲線 × 流動 × 字形延伸</strong></blockquote><p id="3e9c180d-3821-8042-a535-f05be83f963c" class="" dir="auto">來建立視覺特色。</p><p id="3e9c180d-3821-8046-b1eb-cae408aa89fc" class="" dir="auto">因此比較適合以<strong>較大的尺寸</strong>呈現，小尺寸或大量文字使用時，容易降低辨識度。</p><hr id="3e9c180d-3821-80a5-8dd3-c9834c03c386" dir="auto"/><h2 id="3e9c180d-3821-80fb-8d9f-fdeec2a2eb76" class="" dir="auto">3. 整體視覺印象</h2><p id="3e9c180d-3821-80c0-89f7-d8840250c0e2" class="" dir="auto">Palmeria 的風格介於<strong>復古與現代</strong>之間。</p><p id="3e9c180d-3821-8061-b126-d7a07e2ffc70" class="" dir="auto">它具有 Vintage 的懷舊感，但不像古典書法或哥德字體那麼厚重，同時保留輕盈、時尚的氣質。</p><h3 id="3e9c180d-3821-80bb-906b-db22a9e3f461" class="" dir="auto">視覺特質</h3><table id="3e9c180d-3821-80f8-9591-cddc3bf17168" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9c180d-3821-8066-af0d-d9217a2e93c8" dir="ltr"><th id="@SkM" class="simple-table-header-color simple-table-header">字形特徵</th><th id="vCvV" class="simple-table-header-color simple-table-header">視覺印象</th></tr></thead><tbody><tr id="3e9c180d-3821-80d2-a517-dbf7cd144d95" dir="ltr"><td id="@SkM" class="">手寫感</td><td id="vCvV" class="">親切、個人、手作</td></tr><tr id="3e9c180d-3821-802c-b4fb-d914685b97f8" dir="ltr"><td id="@SkM" class="">連筆</td><td id="vCvV" class="">流動、浪漫、柔和</td></tr><tr id="3e9c180d-3821-8021-ad4c-fdc69e2c92d3" dir="ltr"><td id="@SkM" class="">曲線</td><td id="vCvV" class="">優雅、柔美、精緻</td></tr><tr id="3e9c180d-3821-809d-8bbc-e2ba6e219db8" dir="ltr"><td id="@SkM" class="">裝飾性字尾</td><td id="vCvV" class="">復古、華麗</td></tr><tr id="3e9c180d-3821-80c3-a9dd-fc8bf2405492" dir="ltr"><td id="@SkM" class="">手寫的不規則感</td><td id="vCvV" class="">個性、非制式</td></tr><tr id="3e9c180d-3821-80dc-87e4-dddc8c6952a4" dir="ltr"><td id="@SkM" class="">Script 結構</td><td id="vCvV" class="">品牌感、簽名感</td></tr><tr id="3e9c180d-3821-80ad-9388-ff410b000ab7" dir="ltr"><td id="@SkM" class="">細長字形</td><td id="vCvV" class="">輕盈、時尚</td></tr><tr id="3e9c180d-3821-8054-b5cf-ff43e1cf24ca" dir="ltr"><td id="@SkM" class="">復古氣質</td><td id="vCvV" class="">懷舊、經典、生活感</td></tr></tbody></table><hr id="3e9c180d-3821-808f-92e9-cdc3933d9696" dir="auto"/><h2 id="3e9c180d-3821-802d-9c56-fa2141de00c4" class="" dir="auto">4. 適合的設計風格</h2><h3 id="3e9c180d-3821-801f-b94c-efca9e57e71f" class="" dir="auto">復古文藝</h3><p id="3e9c180d-3821-8013-8bac-e9883b91c01a" class="" dir="auto">適合搭配：</p><ul id="3e9c180d-3821-80ce-bfdf-fa202dda0c5c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">米白</li></ul><ul id="3e9c180d-3821-80c2-b34b-f155e5570c4d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡</li></ul><ul id="3e9c180d-3821-8002-ad9c-d49b08bf4dcb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">深藍</li></ul><ul id="3e9c180d-3821-80f7-9712-e79c958771dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">墨綠</li></ul><ul id="3e9c180d-3821-8024-8d6a-f23d2d59937a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">酒紅</li></ul><p id="3e9c180d-3821-80c6-a6ca-d3f2b614f54b" class="" dir="auto">可以營造出：</p><blockquote id="3e9c180d-3821-8049-a4de-dc1aeaa8e37d" class="" dir="auto">老式咖啡館、歐洲街景、舊明信片、復古雜誌</blockquote><p id="3e9c180d-3821-8089-8429-fd66dc2e123a" class="" dir="auto">等視覺感受。</p><h3 id="3e9c180d-3821-80ba-b039-e021ed9da65f" class="" dir="auto">法式／歐式浪漫</h3><p id="3e9c180d-3821-8050-8edc-ecb5720041a0" class="" dir="auto">搭配米白、淡粉、奶油色、深棕等色彩，可以形成：</p><blockquote id="3e9c180d-3821-8070-8434-cc8c3af03ce6" class="" dir="auto">法式、浪漫、優雅、精緻</blockquote><p id="3e9c180d-3821-80ee-872f-c83d6ab41998" class="" dir="auto">的風格。</p><h3 id="3e9c180d-3821-80ce-a4f3-d71c6d3ecbdc" class="" dir="auto">Vintage Fashion</h3><p id="3e9c180d-3821-80c2-8ddf-c8df3a268f17" class="" dir="auto">Palmeria 具有精品招牌與復古時尚的氣質，因此適合：</p><ul id="3e9c180d-3821-8060-9f1c-ea752bddaa66" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fashion</li></ul><ul id="3e9c180d-3821-802e-b21e-c75391746e32" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Jewelry</li></ul><ul id="3e9c180d-3821-8023-b6e2-f8717190fa07" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Perfume</li></ul><ul id="3e9c180d-3821-8022-888f-f5f41f4bb2f7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Boutique</li></ul><ul id="3e9c180d-3821-8048-a2fc-c6e54064b768" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Café</li></ul><p id="3e9c180d-3821-80f1-bffc-cb954042e5be" class="" dir="auto">等品牌視覺。</p><h3 id="3e9c180d-3821-8041-b880-fa1667be2359" class="" dir="auto">音樂與活動視覺</h3><p id="3e9c180d-3821-800e-98ef-f2735e91404c" class="" dir="auto">也適合較具有年代感或文藝氣質的音樂類型，例如：</p><ul id="3e9c180d-3821-8002-a625-c9aec1449a61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Indie</li></ul><ul id="3e9c180d-3821-8002-a98e-d569a86d4347" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Folk</li></ul><ul id="3e9c180d-3821-80c3-9801-e1996e3e98ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Jazz</li></ul><ul id="3e9c180d-3821-80a8-b3b3-c523ae8933bc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Acoustic</li></ul><ul id="3e9c180d-3821-803c-8edd-ccbd8edd88f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Vintage Rock</li></ul><ul id="3e9c180d-3821-80fb-94cc-d7ffb35957ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Retro Pop</li></ul><p id="3e9c180d-3821-8052-bece-ee1fc7711f05" class="" dir="auto">可以將樂團名稱或活動名稱直接作為主要視覺元素。</p><hr id="3e9c180d-3821-8069-8165-da036d614e6e" dir="auto"/><h2 id="3e9c180d-3821-805f-950e-fb81279d2dff" class="" dir="auto">5. 與其他字體類型的比較</h2><h3 id="3e9c180d-3821-8024-8861-e155bc84ecf8" class="" dir="auto">Serif 襯線體</h3><p id="3e9c180d-3821-8031-af64-f3630920c13b" class="" dir="auto">「襯線（Serif）」是指字母筆畫末端額外延伸出來的小裝飾線。</p><p id="3e9c180d-3821-80e0-a7ef-f0d73d8e27f9" class="" dir="auto"><strong>視覺印象：</strong></p><blockquote id="3e9c180d-3821-8043-b533-cf13c74392d1" class="" dir="auto">古典、正式、書籍感</blockquote><p id="3e9c180d-3821-806d-a0e2-e3a13028cf33" class="" dir="auto">例如：Times New Roman、Georgia</p><hr id="3e9c180d-3821-8020-9afd-c2a5f6b0a257" dir="auto"/><h3 id="3e9c180d-3821-80d8-bc80-f00b28eca611" class="" dir="auto">Sans Serif 無襯線體</h3><p id="3e9c180d-3821-8034-b23a-cfa7b8521687" class="" dir="auto">「Sans」有「沒有」的意思，因此 <strong>Sans Serif = 沒有襯線</strong>。</p><p id="3e9c180d-3821-8080-89f8-e37dd2664823" class="" dir="auto">字體筆畫末端沒有額外的小裝飾，整體較乾淨俐落。</p><p id="3e9c180d-3821-8065-b0af-e561c60d8ce2" class="" dir="auto"><strong>視覺印象：</strong></p><blockquote id="3e9c180d-3821-80d8-b0e4-e1d31acc6216" class="" dir="auto">現代、簡潔、俐落</blockquote><p id="3e9c180d-3821-8060-84f8-fa12df257cb8" class="" dir="auto">例如：Arial、Helvetica</p><hr id="3e9c180d-3821-8044-b9f7-d58bab985378" dir="auto"/><h3 id="3e9c180d-3821-8011-afa9-e17d86b7aea9" class="" dir="auto">Script 手寫體</h3><p id="3e9c180d-3821-800c-a4eb-c63b64012266" class="" dir="auto">Palmeria 屬於 <strong>Script／手寫類字體</strong>。</p><p id="3e9c180d-3821-80df-8ed6-fdf765ad9ecb" class="" dir="auto">主要透過連筆、曲線與書寫感呈現個性。</p><p id="3e9c180d-3821-807b-936b-d277602e98a3" class="" dir="auto"><strong>視覺印象：</strong></p><blockquote id="3e9c180d-3821-8093-b3e7-e33ef0d7db0f" class="" dir="auto">浪漫、優雅、個人、流動</blockquote><p id="3e9c180d-3821-803c-8b7d-e3cbcdd054f2" class="" dir="auto">例如 Palmeria。</p><hr id="3e9c180d-3821-8069-ab4d-df884cf5d357" dir="auto"/><h3 id="3e9c180d-3821-803e-a0fa-f0163ba5812d" class="" dir="auto">Display 展示體</h3><p id="3e9c180d-3821-80a6-9366-cf0671c54236" class="" dir="auto">Display 類字體通常具有較強烈、特殊的字形設計，主要用於標題與視覺焦點。</p><p id="3e9c180d-3821-80bf-8d22-cf68a95a520f" class="" dir="auto"><strong>視覺印象：</strong></p><blockquote id="3e9c180d-3821-80e6-ba26-c26929b17f2d" class="" dir="auto">強烈、獨特、吸睛、具有設計感</blockquote><hr id="3e9c180d-3821-80e5-961d-ea3445114bc7" dir="auto"/><h2 id="3e9c180d-3821-80f3-8966-cc15b5480144" class="" dir="auto">6. Palmeria 的定位</h2><p id="3e9c180d-3821-80ef-98c6-e12d9e0f887b" class="" dir="auto">可以將幾種常見字體簡單整理為：</p><table id="3e9c180d-3821-8080-aba7-c79d3962a648" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="3e9c180d-3821-80b9-9348-e2e1e9dab7a8" dir="ltr"><th id="eVQU" class="simple-table-header-color simple-table-header">字體類型</th><th id="o@bz" class="simple-table-header-color simple-table-header">主要視覺印象</th></tr></thead><tbody><tr id="3e9c180d-3821-8035-b83d-c0a6da1598b1" dir="ltr"><td id="eVQU" class=""><strong>Serif 襯線體</strong></td><td id="o@bz" class="">古典、正式、出版感</td></tr><tr id="3e9c180d-3821-80cc-aaa5-c5d9bcf0e59d" dir="ltr"><td id="eVQU" class=""><strong>Sans Serif 無襯線體</strong></td><td id="o@bz" class="">現代、簡潔、俐落</td></tr><tr id="3e9c180d-3821-8085-b71c-c733079a34f9" dir="ltr"><td id="eVQU" class=""><strong>Script 手寫體</strong></td><td id="o@bz" class="">浪漫、優雅、個性</td></tr><tr id="3e9c180d-3821-8046-a166-f89f19c5e307" dir="ltr"><td id="eVQU" class=""><strong>Display 展示體</strong></td><td id="o@bz" class="">強烈、特殊、吸睛</td></tr></tbody></table><p id="3e9c180d-3821-805f-84de-c85136cbcdde" class="" dir="auto">Palmeria 屬於 <strong>Script／手寫體</strong>，其特色主要來自流暢的連筆、曲線與裝飾性字尾。</p><hr id="3e9c180d-3821-803a-a24b-fa8f9d114384" dir="auto"/><h2 id="3e9c180d-3821-804d-9e88-d857a41f0f26" class="" dir="auto">7. Palmeria × 藍色＋咖啡色</h2><p id="3e9c180d-3821-8047-9f85-fb845b42a682" class="" dir="auto">如果搭配：</p><ul id="3e9c180d-3821-806c-a202-f058527a5977" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>#84A9BE</strong></li></ul><ul id="3e9c180d-3821-80da-8e67-cfa86ec83534" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>#6F4E37</strong></li></ul><p id="3e9c180d-3821-8048-9a27-cac51355e84d" class="" dir="auto">兩者與 Palmeria 的氣質相當契合。</p><h3 id="3e9c180d-3821-8060-bce0-fcadd7fb362a" class="" dir="auto">色彩與字體的搭配</h3><p id="3e9c180d-3821-807c-bf2b-f31e19b44945" class="" dir="auto"><strong>#84A9BE 淺藍灰</strong></p><p id="3e9c180d-3821-80a1-a705-f29861b34d89" class="" dir="auto">→ 清淡、沉靜、空氣感</p><p id="3e9c180d-3821-8084-b20d-de920b3b1406" class="" dir="auto"><strong>#6F4E37 咖啡色</strong></p><p id="3e9c180d-3821-80da-b1db-cc614c1ebfb0" class="" dir="auto">→ 溫暖、木質、復古</p><p id="3e9c180d-3821-8017-b3e6-dfa34dc3d759" class="" dir="auto"><strong>Palmeria</strong></p><p id="3e9c180d-3821-8053-a94b-db6545949960" class="" dir="auto">→ 手寫、浪漫、優雅</p><p id="3e9c180d-3821-8043-afe4-d1742b2869b3" class="" dir="auto">三者結合後可以形成：</p><blockquote id="3e9c180d-3821-803b-830d-eaa603160852" class="" dir="auto"><strong>復古文藝 × 咖啡館 × 秋冬 × 手寫感</strong></blockquote><p id="3e9c180d-3821-801d-9216-d6d53cc97d91" class="" dir="auto">相較於單純的少女浪漫風，這組配色可以讓 Palmeria 的優雅感變得更加沉穩、自然，也具有生活感。</p><hr id="3e9c180d-3821-8021-ae5e-c2510dcbc775" dir="auto"/><h2 id="3e9c180d-3821-802a-965a-d3095bbf0789" class="" dir="auto">8. 適合的應用</h2><h3 id="3e9c180d-3821-804a-9160-e10bfeacbf98" class="" dir="auto">適合</h3><ul id="3e9c180d-3821-80c8-acf0-db75e1663cec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌 Logo</li></ul><ul id="3e9c180d-3821-8014-adf4-d5f9d427ebe8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">品牌名稱</li></ul><ul id="3e9c180d-3821-803c-b353-d15274b0f133" class="bulleted-list" dir="auto"><li style="list-style-type:disc">海報標題</li></ul><ul id="3e9c180d-3821-806e-a50a-ffb04fc170f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">活動主視覺</li></ul><ul id="3e9c180d-3821-80ba-ae23-f4bebfe6512b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">音樂活動</li></ul><ul id="3e9c180d-3821-8029-9859-e4b6deeb953a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">雜誌封面</li></ul><ul id="3e9c180d-3821-8031-b8aa-f15c2baf08f5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">咖啡廳視覺</li></ul><ul id="3e9c180d-3821-80d5-b81f-ce2ede91fb53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">時尚品牌</li></ul><ul id="3e9c180d-3821-80a6-8d9a-e147309c2f45" class="bulleted-list" dir="auto"><li style="list-style-type:disc">香氛品牌</li></ul><ul id="3e9c180d-3821-80f1-9428-f69ce60c022f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">婚禮視覺</li></ul><ul id="3e9c180d-3821-8041-b9cb-d7eb2a5a4b2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">社群貼文標題</li></ul><h3 id="3e9c180d-3821-80f8-9340-f9529da1684a" class="" dir="auto">不適合</h3><ul id="3e9c180d-3821-804f-9401-dc54a36e7229" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大量內文</li></ul><ul id="3e9c180d-3821-8059-9d0b-dc04dc72bd68" class="bulleted-list" dir="auto"><li style="list-style-type:disc">長篇文章</li></ul><ul id="3e9c180d-3821-80fe-848a-e6bb1d4f8a19" class="bulleted-list" dir="auto"><li style="list-style-type:disc">小尺寸說明文字</li></ul><ul id="3e9c180d-3821-8049-aa99-d20c4898fd61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要快速閱讀的資訊型排版</li></ul><p id="3e9c180d-3821-8017-9d09-e66823f521bf" class="" dir="auto">主要原因是連筆與裝飾性曲線在縮小後會降低辨識度。</p><hr id="3e9c180d-3821-8066-a370-d45c94908862" dir="auto"/><h2 id="3e9c180d-3821-80cf-a73f-f317f04900ca" class="" dir="auto">9. 一句話總結</h2><blockquote id="3e9c180d-3821-8013-b036-ee42553c35a2" class="" dir="auto"><strong>Palmeria 是一款以流暢連筆、曲線與裝飾性字尾為特色的優雅手寫體，在復古與現代之間取得平衡，具有浪漫、精緻、個人化的視覺氣質，適合用於品牌、時尚、咖啡館、音樂與文藝類視覺設計。</strong></blockquote><h3 id="3e9c180d-3821-80f6-accb-f71babca6886" class="" dir="auto">核心關鍵字</h3><p id="3e9c180d-3821-8074-9842-ffe4ca3fcf52" class="" dir="auto"><strong>Elegant｜Vintage｜Romantic｜Handwritten｜Chic｜Personal</strong></p><hr id="3e9c180d-3821-80a0-b85d-f21ea5919317" dir="auto"/><h2 id="3e9c180d-3821-80b8-84c1-cde0bbfe6d93" class="" dir="auto">10. 授權注意事項</h2><p id="3e9c180d-3821-80cb-b778-f429ab5f81a8" class="" dir="auto">依 1001 Fonts 的字體頁面資訊，Palmeria 標示為：</p><blockquote id="3e9c180d-3821-808d-afcf-f4d6273cbe19" class="" dir="auto"><strong>Free for personal use / Not free for commercial use</strong></blockquote><p id="3e9c180d-3821-8066-b5a6-e166608e7427" class="" dir="auto">因此如果用於商業品牌、商業活動或其他營利用途，需要另外確認並取得相應授權。</p><p id="3e9c180d-3821-80eb-a57f-cc0227a2de01" class="" dir="auto">
+</p><p id="3e9c180d-3821-8065-895b-d639f948db32" class="" dir="auto">
+</p><hr id="3e9c180d-3821-80b3-9d29-f0baea08da7b" dir="auto"/><h1 id="3e9c180d-3821-8068-8ffe-e3d8d32c206d" class="" dir="auto">設計作品練習/心得分享</h1><figure id="3e9c180d-3821-80e8-810f-dfd042bd48e5" class="image" style="text-align:left" data-notion-image="pameria.png" dir="ltr"><a href="assets/work3/image-03.png"><img style="width:528px" src="assets/work3/image-03.png"/></a></figure><p id="3e9c180d-3821-8063-af90-dfd9bef75ac7" class="" dir="auto">
+</p><p id="3e9c180d-3821-80f7-83c3-fcbfaefbd933" class="" dir="auto">以上是我以藍色與咖啡色配色加上palmeria字體的設計作品練習，透過分隔的色塊與對稱的設計來呈現字體與配色的實際運用及整體呈現效果。</p><p id="3e9c180d-3821-804c-b414-fff074e47f54" class="" dir="auto">我覺得透過與AI討論配色與字體風格後，更能抓到適合的設計風格。像是GPT就推薦我將淺藍灰的沉靜與深咖啡色的溫暖搭配在一起，加上palmeria字體的浪漫手寫風格，營造出沉穩卻活潑復古文藝感。因此我在素材的選擇上加入了花邊背紙、筆記本等等的元素，呈現紙質印刷與拼貼的風格，並透過直接展現字體標題的方式強調該手寫字體優雅精緻的氣質與流動的手寫風格，最後再加上星星的點綴讓整體設計不失潮流感與趣味性。</p><p id="3e9c180d-3821-8007-bacb-e7bd36e86676" class="" dir="auto">
+</p></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>
